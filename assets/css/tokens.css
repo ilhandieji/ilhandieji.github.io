@@ -1,0 +1,37 @@
+/* Design tokens — every color, font and size the site uses comes from here. */
+:root {
+  --pip: #1aff1a;
+  --pip-rgb: 26 255 26;
+  --pip-90: rgb(var(--pip-rgb) / 0.9);
+  --pip-70: rgb(var(--pip-rgb) / 0.7);
+  --pip-50: rgb(var(--pip-rgb) / 0.5);
+  --pip-35: rgb(var(--pip-rgb) / 0.35);
+  --pip-20: rgb(var(--pip-rgb) / 0.2);
+  --pip-12: rgb(var(--pip-rgb) / 0.12);
+  --pip-06: rgb(var(--pip-rgb) / 0.06);
+  --pip-ink: #0b1a0b;              /* text on a highlighted (green) row */
+  --amber: #ffb000;
+
+  --bg-page: #050705;
+  --bg-screen: #0f1a0e;
+  --bg-screen-edge: #050a05;
+
+  --glow: 0 0 2px rgb(var(--pip-rgb) / 0.8), 0 0 10px rgb(var(--pip-rgb) / 0.35);
+  --glow-soft: 0 0 6px rgb(var(--pip-rgb) / 0.35);
+
+  --font-ui: "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-mono: "Share Tech Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-fa: "Vazirmatn", "Roboto Condensed", system-ui, sans-serif;
+
+  --fs-tab: clamp(1.05rem, 2.6vw, 1.9rem);
+  --fs-sub: clamp(0.95rem, 2vw, 1.45rem);
+  --fs-body: clamp(0.95rem, 1.45vw, 1.15rem);
+  --fs-list: clamp(1rem, 1.8vw, 1.45rem);
+  --fs-small: clamp(0.8rem, 1.1vw, 0.95rem);
+
+  --screen-radius: clamp(18px, 4vw, 64px);
+  --gutter: clamp(14px, 3vw, 44px);
+  --ease-crt: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 120ms;
+  --t-mid: 280ms;
+}

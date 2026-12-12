@@ -1,0 +1,7 @@
+/* Persian page overrides */
+[dir="rtl"] body, [dir="rtl"] .crt { font-family: var(--font-fa); }
+[dir="rtl"] .tabs, [dir="rtl"] .subtabs, [dir="rtl"] .hints { letter-spacing: 0; }
+[dir="rtl"] .panel p { line-height: 1.8; }
+[dir="rtl"] .ltr { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] [data-tab="special"] { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .item, [dir="rtl"] .panel h3, [dir="rtl"] .row > span { unicode-bidi: plaintext; }

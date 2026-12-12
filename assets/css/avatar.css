@@ -1,0 +1,65 @@
+/* Avatar slot: turns any user-supplied image (PNG/WebP, ideally transparent) into a green phosphor figure. */
+.avatar {
+  /* Duotone SVG filters (in the page) map every image to the screen's own two colors:
+     background → --bg-screen, light → --pip. Paper images are inverted first. */
+  --tint: url(#pip-duo-inv);
+  position: relative;
+  margin: 0;
+  height: 100%;
+  max-height: 340px;
+  aspect-ratio: 3 / 4;
+  display: grid;
+  place-items: center;
+  animation: av-bob 3.4s ease-in-out infinite;
+}
+.avatar[hidden], .avatar-fallback[hidden] { display: none; }
+.avatar__pose {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: var(--tint) drop-shadow(0 0 5px rgb(var(--pip-rgb) / 0.35));
+  transform-origin: 50% 100%;
+  animation: av-breathe 4.2s ease-in-out infinite, av-sway 7s ease-in-out infinite;
+  transition: opacity 220ms steps(4);
+}
+.avatar__pose[data-ink="light"] { --tint: url(#pip-duo); }
+.avatar__pose[data-crop] { clip-path: inset(1.6% 0 0 4%); }
+/* soft edges so the picture's rectangle melts into the curved screen */
+.avatar__pose {
+  -webkit-mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 48%, transparent 100%);
+  mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 48%, transparent 100%);
+}
+.avatar__pose[hidden] { display: block; opacity: 0; }
+/* scanlines clipped to the figure's own shape (mask set from the image in avatar.js) */
+.avatar__lines {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.45) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply; /* only darkens the green figure */
+  -webkit-mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 90%);
+  mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 90%);
+  opacity: 0.6;
+}
+.avatar.is-switching .avatar__pose:not([hidden]) { animation: av-flicker 300ms steps(3) 1; }
+.avatar__notice { position: absolute; bottom: -1.4em; inset-inline: 0; text-align: center; font-size: 0.62rem; opacity: 0.45; letter-spacing: 0.04em; }
+.copyright-note { font-size: var(--fs-small); opacity: 0.6; border-inline-start: 2px solid var(--pip-35); padding-inline-start: 10px; }
+.avatar.is-glitch { animation: av-glitch 260ms steps(2) 1; }
+.avatar.is-glitch .avatar__pose { filter: var(--tint) brightness(1.3) drop-shadow(-3px 0 0 rgb(var(--pip-rgb) / 0.6)); }
+.avatar--small { height: 140px; max-height: none; justify-self: center; grid-row: span 2; }
+.avatar-fallback { display: contents; }
+
+@keyframes av-bob { 50% { transform: translateY(4px); } }
+@keyframes av-breathe { 50% { scale: 1.015 0.99; } }
+@keyframes av-sway { 0%, 100% { rotate: -1.2deg; } 50% { rotate: 1.2deg; } }
+@keyframes av-flicker { 0% { opacity: 0.2; translate: -3px 0; } 50% { opacity: 1; translate: 2px 0; } 100% { opacity: 1; translate: 0 0; } }
+@keyframes av-glitch {
+  0% { transform: translateX(-4px); clip-path: inset(10% 0 60% 0); }
+  50% { transform: translateX(3px); clip-path: inset(55% 0 15% 0); }
+  100% { transform: none; clip-path: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar, .avatar__pose, .avatar.is-glitch { animation: none; }
+}

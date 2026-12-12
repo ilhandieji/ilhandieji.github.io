@@ -1,0 +1,10 @@
+{
+  "name": "Ilhan Dieji",
+  "short_name": "ilhandieji",
+  "description": "Ilhan Dieji — full-stack TypeScript developer",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050705",
+  "theme_color": "#0f1a0e",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

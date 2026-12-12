@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 330" class="mascot" role="img" aria-label="Unit IL-4N, an original retro robot mascot waving" fill="#0f1a0e" stroke="#1aff1a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <g class="m-bob">
+    <!-- antenna -->
+    <path d="M110 34V14" fill="none"/><circle class="m-led" cx="110" cy="10" r="6" fill="#1aff1a"/>
+    <!-- ears / bolts -->
+    <circle cx="56" cy="70" r="9"/><circle cx="164" cy="70" r="9"/>
+    <!-- head -->
+    <rect x="62" y="34" width="96" height="74" rx="26"/>
+    <rect x="76" y="48" width="68" height="44" rx="14"/>
+    <g class="m-eyes" fill="#1aff1a" stroke="none"><ellipse cx="96" cy="67" rx="6" ry="8"/><ellipse cx="124" cy="67" rx="6" ry="8"/></g>
+    <path d="M97 80q13 9 26 0" fill="none"/>
+    <!-- neck + body -->
+    <path d="M100 108v10h20v-10"/>
+    <rect x="64" y="118" width="92" height="98" rx="18"/>
+    <rect x="82" y="134" width="56" height="34" rx="6"/>
+    <path class="m-dial" d="M110 160l12-14" fill="none"/>
+    <circle cx="110" cy="160" r="3" fill="#1aff1a"/>
+    <circle cx="90" cy="190" r="5"/><circle cx="110" cy="190" r="5"/><circle cx="130" cy="190" r="5"/>
+    <!-- left arm (resting) -->
+    <path d="M64 136c-22 10-28 34-26 58" fill="none"/><circle cx="38" cy="204" r="10"/>
+    <!-- right arm (waving) -->
+    <g class="m-wave"><path d="M156 136c22-6 30-28 30-52" fill="none"/><path d="M178 76l8-10 8 10" fill="none"/><circle cx="186" cy="80" r="10"/></g>
+    <!-- legs -->
+    <rect x="80" y="216" width="20" height="62" rx="8"/><rect x="120" y="216" width="20" height="62" rx="8"/>
+    <path d="M70 296c0-14 10-18 20-18h12v18z"/><path d="M150 296c0-14-10-18-20-18h-12v18z"/>
+  </g>
+  <style>
+    .m-bob{animation:m-bob 3.2s ease-in-out infinite}
+    .m-wave{transform-origin:156px 136px;animation:m-wave 2.4s ease-in-out infinite}
+    .m-eyes{transform-origin:110px 67px;animation:m-blink 5s infinite}
+    .m-led{animation:m-led 1.8s steps(2) infinite}
+    .m-dial{transform-origin:110px 160px;animation:m-dial 4s ease-in-out infinite}
+    @keyframes m-bob{50%{transform:translateY(3px)}}
+    @keyframes m-wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-10deg)}}
+    @keyframes m-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+    @keyframes m-led{50%{opacity:.25}}
+    @keyframes m-dial{50%{transform:rotate(-70deg)}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+</svg>

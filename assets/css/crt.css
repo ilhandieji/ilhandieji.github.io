@@ -1,0 +1,88 @@
+/* Curved CRT screen: bulge, vignette, scanlines, rolling band, noise, flicker, power-on. */
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at center, #0b0f0b 0%, var(--bg-page) 70%);
+  color: var(--pip);
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.crt {
+  position: fixed;
+  inset: clamp(6px, 1.6vw, 26px);
+  border-radius: var(--screen-radius) / calc(var(--screen-radius) * 1.15);
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 45%, #182817 0%, var(--bg-screen) 45%, var(--bg-screen-edge) 100%);
+  overflow: hidden;
+  isolation: isolate;
+  /* glass edge + inner shadow sells the bulge */
+  box-shadow:
+    inset 0 0 clamp(40px, 8vw, 140px) rgb(0 0 0 / 0.85),
+    inset 0 0 3px rgb(var(--pip-rgb) / 0.25),
+    0 0 0 2px #0a0d0a,
+    0 0 40px rgb(var(--pip-rgb) / 0.06);
+  animation: crt-on 900ms var(--ease-crt) both, flicker 6s steps(60) infinite;
+}
+
+.crt__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--gutter) * 0.9) calc(var(--gutter) * 1.4) var(--gutter);
+  text-shadow: var(--glow);
+}
+
+/* overlays (pointer-events none so they never block clicks) */
+.crt__fx { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+
+.crt__scanlines {
+  background: repeating-linear-gradient(to bottom,
+    rgb(0 0 0 / 0) 0, rgb(0 0 0 / 0) 2px, rgb(0 0 0 / 0.28) 3px, rgb(0 0 0 / 0) 4px);
+  mix-blend-mode: multiply;
+}
+.crt__band {
+  background: linear-gradient(to bottom, transparent 0%, rgb(var(--pip-rgb) / 0.06) 45%, rgb(var(--pip-rgb) / 0.1) 50%, transparent 100%);
+  height: 22%;
+  inset: auto 0 auto 0;
+  top: -25%;
+  animation: band 7.5s linear infinite;
+}
+.crt__noise { opacity: 0.045; mix-blend-mode: screen; width: 100%; height: 100%; }
+.crt__vignette {
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.55) 100%),
+    radial-gradient(ellipse 40% 25% at 30% 18%, rgb(255 255 255 / 0.035), transparent 70%);
+}
+
+@keyframes band { to { top: 110%; } }
+@keyframes flicker {
+  0%, 100% { filter: brightness(1); }
+  41% { filter: brightness(1); }
+  42% { filter: brightness(0.93); }
+  43% { filter: brightness(1.02); }
+  77% { filter: brightness(1); }
+  78% { filter: brightness(0.96); }
+}
+@keyframes crt-on {
+  0% { transform: scale(1, 0.004); filter: brightness(4); opacity: 0.2; }
+  45% { transform: scale(1, 0.004); filter: brightness(4); opacity: 1; }
+  70% { transform: scale(1, 1.02); filter: brightness(1.6); }
+  100% { transform: scale(1, 1); filter: brightness(1); }
+}
+
+/* content flicker when switching tabs */
+.is-switching .crt__content { animation: switch-flash 240ms steps(4); }
+@keyframes switch-flash {
+  0% { opacity: 0.35; transform: translateX(-1px); }
+  50% { opacity: 0.85; transform: translateX(1px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt, .crt__band, .is-switching .crt__content { animation: none !important; }
+  .crt__band { display: none; }
+}

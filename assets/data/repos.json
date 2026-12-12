@@ -1,0 +1,114 @@
+{
+  "generatedAt": "2026-12-12T20:51:12.364Z",
+  "user": {
+    "login": "ilhandieji",
+    "name": "ilhan dieji",
+    "bio": "FullStack TypeScript web developer",
+    "public_repos": 7,
+    "followers": 3,
+    "created_at": "2023-11-13T19:48:59Z",
+    "hireable": true
+  },
+  "repos": [
+    {
+      "name": "ilhandieji.github.io",
+      "description": null,
+      "language": null,
+      "stargazers_count": 1,
+      "fork": false,
+      "archived": false,
+      "homepage": null,
+      "html_url": "https://github.com/ilhandieji/ilhandieji.github.io",
+      "pushed_at": "2026-12-10T15:46:23Z",
+      "topics": []
+    },
+    {
+      "name": "F1Lab",
+      "description": null,
+      "language": "TypeScript",
+      "stargazers_count": 1,
+      "fork": false,
+      "archived": false,
+      "homepage": "",
+      "html_url": "https://github.com/ilhandieji/F1Lab",
+      "pushed_at": "2026-12-06T11:38:26Z",
+      "topics": []
+    },
+    {
+      "name": "everyclinic",
+      "description": "Persian-first (RTL) doctor–patient platform: public physician site, booking requests, care records, prescriptions and messaging. Next.js 16 · React 19 · Prisma 7 · PostgreSQL · TypeScript",
+      "language": "TypeScript",
+      "stargazers_count": 1,
+      "fork": false,
+      "archived": false,
+      "homepage": null,
+      "html_url": "https://github.com/ilhandieji/everyclinic",
+      "pushed_at": "2026-12-02T13:55:33Z",
+      "topics": [
+        "appointment-booking",
+        "doctor-patient",
+        "healthcare",
+        "next-auth",
+        "nextjs",
+        "persian",
+        "portfolio",
+        "postgresql",
+        "prisma",
+        "react",
+        "rtl",
+        "shadcn-ui",
+        "tailwindcss",
+        "typescript",
+        "zod"
+      ]
+    },
+    {
+      "name": "Goozle",
+      "description": "A personal google copy just for fun and learning.",
+      "language": "JavaScript",
+      "stargazers_count": 1,
+      "fork": false,
+      "archived": true,
+      "homepage": null,
+      "html_url": "https://github.com/ilhandieji/Goozle",
+      "pushed_at": "2026-11-30T09:23:07Z",
+      "topics": []
+    },
+    {
+      "name": "Encrypted-RealTime-Chat",
+      "description": "A real time end to end encrypted chatting project with nextjs client and nestjs as a backend",
+      "language": "TypeScript",
+      "stargazers_count": 1,
+      "fork": false,
+      "archived": false,
+      "homepage": "https://relay-web-blue.vercel.app",
+      "html_url": "https://github.com/ilhandieji/Encrypted-RealTime-Chat",
+      "pushed_at": "2026-11-29T13:35:57Z",
+      "topics": []
+    },
+    {
+      "name": "UXU-Ilhan",
+      "description": null,
+      "language": "TypeScript",
+      "stargazers_count": 1,
+      "fork": false,
+      "archived": false,
+      "homepage": "https://uxu-ilhan.vercel.app",
+      "html_url": "https://github.com/ilhandieji/UXU-Ilhan",
+      "pushed_at": "2026-11-24T20:26:12Z",
+      "topics": []
+    },
+    {
+      "name": "Fannot-Control",
+      "description": "This App cannot control your fans. then why did i create such a stupid app like this?",
+      "language": "C#",
+      "stargazers_count": 3,
+      "fork": false,
+      "archived": true,
+      "homepage": null,
+      "html_url": "https://github.com/ilhandieji/Fannot-Control",
+      "pushed_at": "2026-02-16T17:41:48Z",
+      "topics": []
+    }
+  ]
+}
