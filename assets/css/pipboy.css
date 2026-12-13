@@ -122,11 +122,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- STAT / STATUS ---------- */
 .status { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; height: 100%; min-height: 300px; justify-items: center; gap: 8px; }
-.figure { position: relative; display: grid; place-items: center; width: min(460px, 92%); height: 100%; min-height: 0; }
+/* Reserved space around the avatar (top for the hop, bottom for the copyright line) so animation never touches neighbors */
+.figure { position: relative; display: grid; place-items: center; width: min(460px, 92%); height: 100%; min-height: 0; padding: var(--av-top, 24px) 0 var(--av-bottom, 26px); box-sizing: border-box; }
 .figure svg { height: 100%; max-height: 330px; min-height: 120px; width: auto; filter: drop-shadow(0 0 8px rgb(var(--pip-rgb) / 0.45)); }
 .limb { position: absolute; width: clamp(36px, 6vw, 62px); }
 .limb .bar { height: 7px; }
-.limb--head { top: 2%; left: 50%; transform: translateX(-50%); }
+.limb--head { top: 0; left: 50%; transform: translateX(-50%); }
 .limb--la { top: 36%; left: 4%; } .limb--ra { top: 36%; right: 4%; }
 .limb--ll { bottom: 14%; left: 6%; } .limb--rl { bottom: 14%; right: 6%; }
 .limb--body { bottom: 0; left: 50%; transform: translateX(-50%); }
@@ -226,3 +227,5 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .crt__content { padding-bottom: 40px; }
   .legal { bottom: 4px; padding-inline: 18px; line-height: 1.3; }
 }
+/* On narrow screens the figure fills the width, so the arm/leg bars would sit on top of it */
+@media (max-width: 760px) { .limb--la, .limb--ra, .limb--ll, .limb--rl { display: none; } }

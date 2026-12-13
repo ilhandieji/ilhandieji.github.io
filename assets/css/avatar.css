@@ -6,7 +6,7 @@
   position: relative;
   margin: 0;
   height: 100%;
-  max-height: 340px;
+  max-height: 320px;
   aspect-ratio: 315 / 462;
   display: grid;
   place-items: center;
@@ -49,7 +49,7 @@
 /* random CRT glitch (class toggled by avatar.js) */
 .avatar.is-glitch .avatar__pose { animation: av-glitch 260ms steps(2) 1; filter: var(--tint) brightness(1.35) drop-shadow(-3px 0 0 rgb(var(--pip-rgb) / 0.55)); }
 
-.avatar__notice { position: absolute; bottom: -1.4em; inset-inline: 0; text-align: center; font-size: 0.62rem; opacity: 0.45; letter-spacing: 0.04em; }
+.avatar__notice { position: absolute; top: calc(100% + 10px); inset-inline: 0; text-align: center; font-size: 0.62rem; opacity: 0.45; letter-spacing: 0.04em; }
 .avatar--small { height: 150px; max-height: none; justify-self: center; grid-row: span 2; }
 .avatar-fallback:not([hidden]) { display: contents; }
 .copyright-note { font-size: var(--fs-small); opacity: 0.6; border-inline-start: 2px solid var(--pip-35); padding-inline-start: 10px; }
@@ -59,20 +59,20 @@
   60% { opacity: 1; transform: scaleY(1.04); filter: brightness(1.6); }
   100% { transform: none; filter: none; }
 }
-@keyframes av-bob { 50% { translate: 0 4px; } }
+@keyframes av-bob { 50% { translate: 0 3px; } }
 @keyframes av-breathe { 50% { scale: 1.014 0.99; } }
-@keyframes av-sway { 0%, 100% { rotate: -1deg; } 50% { rotate: 1.2deg; } }
+@keyframes av-sway { 0%, 100% { rotate: -0.8deg; } 50% { rotate: 0.8deg; } }
 /* every ~9s: a proud little lean-and-bounce, then back to idle */
 @keyframes av-gesture {
   0%, 82%, 100% { transform: none; }
-  86% { transform: rotate(-4deg) translateY(-3px); }
-  90% { transform: rotate(3deg) translateY(0); }
-  94% { transform: rotate(-1.5deg) translateY(-2px); }
+  86% { transform: rotate(-2.5deg) translateY(-3px); }
+  90% { transform: rotate(2deg) translateY(0); }
+  94% { transform: rotate(-1deg) translateY(-2px); }
 }
 @keyframes av-hop {
   0% { transform: none; }
-  35% { transform: translateY(-14px) scale(0.98, 1.04); }
-  65% { transform: translateY(0) scale(1.04, 0.95); }
+  35% { transform: translateY(-9px) scale(0.99, 1.02); }
+  65% { transform: translateY(0) scale(1.02, 0.98); }
   100% { transform: none; }
 }
 @keyframes av-glitch {

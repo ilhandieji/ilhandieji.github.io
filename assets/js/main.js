@@ -7,7 +7,9 @@ import * as radio from "./radio.js";
 
 const TABS = { stat: ["status", "perks"], special: [], inv: ["weapons", "apparel", "aid"], data: ["quests", "workshops", "stats"], map: [], radio: [] };
 const TAB_KEYS = Object.keys(TABS);
-const GITHUB_JOINED = new Date("2023-11-13T00:00:00Z"); // LEVEL = years on GitHub; swap for a birth date if you like
+// Only year and month are public on purpose; the day is fixed mid-month, so LEVEL/XP are close but not exact.
+const BIRTH = { year: 2009, month: 11, day: 15 }; // LEVEL = age in years; XP bar = progress to the next birthday
+const LEVEL_REFRESH_MS = 60_000;
 const SWIPE_PX = 60;
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -228,11 +230,25 @@ async function boot() {
 }
 
 // ---------- level / xp (years on GitHub) ----------
+/** Age and progress to the next birthday, from the visitor's local clock. */
+function levelAt(now) {
+  const birthdayIn = (year) => new Date(year, BIRTH.month - 1, BIRTH.day);
+  const thisYear = now.getFullYear();
+  const passed = now >= birthdayIn(thisYear);
+  const last = birthdayIn(passed ? thisYear : thisYear - 1);
+  const next = birthdayIn(passed ? thisYear + 1 : thisYear);
+  return { age: last.getFullYear() - BIRTH.year, progress: (now - last) / (next - last) };
+}
+
 function initLevel() {
-  const years = (Date.now() - GITHUB_JOINED) / 31557600000;
   const fmt = new Intl.NumberFormat(lang === "fa" ? "fa-IR" : "en-US");
-  $$("[data-level]").forEach((el) => (el.textContent = fmt.format(Math.floor(years) + 1)));
-  $$("[data-xp]").forEach((el) => el.parentElement.style.setProperty("--v", `${Math.round((years % 1) * 100)}%`));
+  const update = () => {
+    const { age, progress } = levelAt(new Date());
+    $$("[data-level]").forEach((el) => (el.textContent = fmt.format(age)));
+    $$("[data-xp]").forEach((el) => el.parentElement.style.setProperty("--v", `${(progress * 100).toFixed(1)}%`));
+  };
+  update();
+  setInterval(update, LEVEL_REFRESH_MS);
 }
 
 // ---------- start ----------
