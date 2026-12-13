@@ -12,7 +12,8 @@
   <link rel="alternate" hreflang="en" href="https://ilhandieji.github.io/">
   <link rel="alternate" hreflang="fa" href="https://ilhandieji.github.io/fa/">
   <link rel="alternate" hreflang="x-default" href="https://ilhandieji.github.io/">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/favicon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Ilhan Dieji">
@@ -129,20 +130,12 @@
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <filter id="pip-duo-inv" color-interpolation-filters="sRGB">
-      <feColorMatrix type="saturate" values="0"/>
-      <feComponentTransfer>
-        <feFuncR type="table" tableValues="0.102 0.08 0.059 0.059"/>
-        <feFuncG type="table" tableValues="1 0.6 0.102 0.102"/>
-        <feFuncB type="table" tableValues="0.102 0.08 0.055 0.055"/>
-      </feComponentTransfer>
-    </filter>
     <filter id="pip-duo" color-interpolation-filters="sRGB">
       <feColorMatrix type="saturate" values="0"/>
       <feComponentTransfer>
-        <feFuncR type="table" tableValues="0.059 0.059 0.08 0.102"/>
-        <feFuncG type="table" tableValues="0.102 0.102 0.6 1"/>
-        <feFuncB type="table" tableValues="0.055 0.055 0.08 0.102"/>
+        <feFuncR type="table" tableValues="0.04 0.06 0.08 0.10"/>
+        <feFuncG type="table" tableValues="0.16 0.62 0.9 1"/>
+        <feFuncB type="table" tableValues="0.04 0.06 0.08 0.10"/>
       </feComponentTransfer>
     </filter>
   </svg>
@@ -164,12 +157,9 @@
         <section class="panel" id="stat-status" data-panel="stat/status">
           <div class="status">
             <div class="figure">
-              <!-- Avatar slot: put your own images in /assets/img/avatar/ (idle.png, optional wave.png, thumbs.png).
-                   They are tinted green and animated by avatar.css/avatar.js. The robot below is the fallback. -->
+              <!-- Avatar: /assets/img/VaultBoyOKPose.png (owner-supplied, © Bethesda). Tint + animation in avatar.css. Robot below = fallback. -->
               <figure class="avatar" data-avatar hidden>
-                <img class="avatar__pose" data-pose="0" src="/assets/img/16efac1a42fedf3f488dccdc685046e4.jpg" data-ink="dark" alt="Vault Boy (© Bethesda Softworks)" decoding="async">
-                <img class="avatar__pose" data-pose="1" src="/assets/img/e28bf591f6dccbb129833cc5688b1e66.jpg" data-ink="dark" alt="" decoding="async" hidden>
-                <img class="avatar__pose" data-pose="2" src="/assets/img/8e97d100673bfb291a8801734c899bda.jpg" data-ink="light" data-crop alt="" decoding="async" hidden>
+                <picture><source srcset="/assets/img/VaultBoyOKPose.webp" type="image/webp"><img class="avatar__pose" data-pose="0" src="/assets/img/VaultBoyOKPose.png" width="315" height="462" alt="Vault Boy (© Bethesda Softworks)" decoding="async" fetchpriority="high"></picture>
                 <span class="avatar__lines" aria-hidden="true"></span>
                 <figcaption class="avatar__notice">Vault Boy © Bethesda Softworks LLC</figcaption>
               </figure>
@@ -245,7 +235,7 @@
           <p>I'm <strong>Ilhan Dieji</strong> (GitHub: <span class="ltr">ilhandieji</span>), a full-stack TypeScript web developer. I build web apps end to end with Next.js, React, NestJS, Prisma and PostgreSQL — Persian-first (RTL) platforms, end-to-end encrypted chat, data playgrounds and my own UI component library.</p>
           <p class="copyright-note">Vault Boy, Fallout and Pip-Boy are trademarks and copyright of Bethesda Softworks LLC, a ZeniMax Media company. All rights to the character belong to Bethesda. Used here as non-commercial fan art; this site is not affiliated with or endorsed by Bethesda.</p>
           <div class="perks">
-            <figure class="avatar avatar--small" data-avatar hidden><img class="avatar__pose" data-pose="0" src="/assets/img/8e97d100673bfb291a8801734c899bda.jpg" data-ink="light" data-crop alt="" decoding="async"><span class="avatar__lines" aria-hidden="true"></span></figure>
+            <figure class="avatar avatar--small" data-avatar hidden><picture><source srcset="/assets/img/VaultBoyOKPose.webp" type="image/webp"><img class="avatar__pose" data-pose="0" src="/assets/img/VaultBoyOKPose.png" width="315" height="462" alt="" decoding="async" loading="lazy"></picture><span class="avatar__lines" aria-hidden="true"></span></figure>
             <article class="perk" id="signal"><h3><span class="status-dot" data-online-dot></span>Signal <span class="rank" data-online-label>…</span></h3><p data-online-text>Checking GitHub activity…</p></article>
             <article class="perk"><h3>Persian-First Builder <span class="rank">1/1</span></h3><p>Builds right-to-left Persian web apps where RTL is the default, not an afterthought (EveryClinic).</p></article><article class="perk"><h3>Cryptographer <span class="rank">1/1</span></h3><p>Built a real-time chat with end-to-end encryption: Next.js client and NestJS backend.</p></article><article class="perk"><h3>Component Smith <span class="rank">2/3</span></h3><p>Maintains UXU-Ilhan, a copy-paste UI component library with React and vanilla versions of each component.</p></article><article class="perk"><h3>Data Miner <span class="rank">1/1</span></h3><p>F1Lab: Formula 1 seasons from 1950 to today plus an in-browser SQL playground (DuckDB-WASM).</p></article><article class="perk"><h3>Open to Work <span class="rank">★</span></h3><p>Available for freelance and full-time work. Reach out on GitHub.</p></article>
             <!-- EDIT: add resume items (experience, education) as more <article class="perk"> blocks -->

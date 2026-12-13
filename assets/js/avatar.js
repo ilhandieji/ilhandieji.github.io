@@ -19,6 +19,7 @@ async function setupFigure(figure) {
   poses.filter((_, i) => !ok[i]).forEach((img) => img.remove());
   const available = poses.filter((_, i) => ok[i]);
   if (!available.length) return false;
+  figure.style.setProperty("--mask", `url("${available[0].currentSrc || available[0].src}")`);
   let at = 0;
   const showPose = (index) => {
     at = (index + available.length) % available.length;
@@ -27,6 +28,8 @@ async function setupFigure(figure) {
   };
   showPose(0);
   figure.hidden = false;
+  // tap on touch screens = the same hop as hover
+  figure.addEventListener("click", () => restart(figure, "is-poked"));
   if (available.length > 1) {
     figure.addEventListener("pointerenter", () => showPose(at + 1));
     figure.addEventListener("click", () => showPose(at + 1));
@@ -35,6 +38,7 @@ async function setupFigure(figure) {
   return true;
 }
 
+/** `figures` is a live list: figures join it once their image has loaded. */
 function glitchLoop(figures) {
   if (reduced()) return;
   const tick = () => {
@@ -44,10 +48,16 @@ function glitchLoop(figures) {
   setTimeout(tick, GLITCH_MIN_MS);
 }
 
-export async function initAvatar() {
+export function initAvatar() {
   const figures = [...document.querySelectorAll("[data-avatar]")];
-  const results = await Promise.all(figures.map(setupFigure));
-  if (results[0]) document.querySelectorAll("[data-avatar-fallback]").forEach((el) => (el.hidden = true));
-  figures.forEach((f, i) => { if (!results[i]) f.remove(); });
-  glitchLoop(figures.filter((_, i) => results[i]));
+  const live = [];
+  // Each figure is handled on its own: a lazy image in a hidden panel only loads when that panel opens.
+  figures.forEach((figure, i) => {
+    setupFigure(figure).then((ok) => {
+      if (!ok) return figure.remove();
+      live.push(figure);
+      if (i === 0) document.querySelectorAll("[data-avatar-fallback]").forEach((el) => (el.hidden = true));
+    });
+  });
+  glitchLoop(live);
 }
