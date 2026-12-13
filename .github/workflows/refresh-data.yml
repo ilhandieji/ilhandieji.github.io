@@ -27,9 +27,11 @@ jobs:
         run: node scripts/refresh-data.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Version asset links (cache-busting)
+        run: node scripts/stamp-assets.mjs
       - name: Commit if anything changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/data/repos.json index.html fa/index.html
+          git add assets/data/repos.json index.html fa/index.html 404.html
           git diff --cached --quiet || (git commit -m "chore: refresh GitHub data" && git push)

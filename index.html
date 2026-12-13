@@ -37,11 +37,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://api.github.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Share+Tech+Mono&display=swap">
-  <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="/assets/css/crt.css">
-  <link rel="stylesheet" href="/assets/css/pipboy.css">
-  <link rel="stylesheet" href="/assets/css/terminal.css">
-  <link rel="stylesheet" href="/assets/css/avatar.css">
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=a110514d">
+  <link rel="stylesheet" href="/assets/css/crt.css?v=7ec77fd4">
+  <link rel="stylesheet" href="/assets/css/pipboy.css?v=5da15c17">
+  <link rel="stylesheet" href="/assets/css/terminal.css?v=cb35eef0">
+  <link rel="stylesheet" href="/assets/css/avatar.css?v=ab06da60">
   <script>document.documentElement.classList.add("js")</script>
   <script type="application/ld+json">
 {
@@ -127,6 +127,25 @@
  ]
 }
   </script>
+  <!-- IMPORTMAP:START -->
+  <script type="importmap">
+  {
+    "imports": {
+      "/assets/js/avatar.js": "/assets/js/avatar.js?v=e39fa2a0",
+      "/assets/js/github.js": "/assets/js/github.js?v=f772de81",
+      "/assets/js/i18n.js": "/assets/js/i18n.js?v=f90f81ae",
+      "/assets/js/main.js": "/assets/js/main.js?v=9ed9a7bb",
+      "/assets/js/map.js": "/assets/js/map.js?v=319a3aa2",
+      "/assets/js/radio.js": "/assets/js/radio.js?v=816566b3",
+      "/assets/js/repo-render.mjs": "/assets/js/repo-render.mjs?v=d5d02498",
+      "/assets/js/terminal-setup.js": "/assets/js/terminal-setup.js?v=fbef172c",
+      "/assets/js/terminal/terminal.commands.js": "/assets/js/terminal/terminal.commands.js?v=526eab90",
+      "/assets/js/terminal/terminal.config.js": "/assets/js/terminal/terminal.config.js?v=f9970fd2",
+      "/assets/js/terminal/terminal.js": "/assets/js/terminal/terminal.js?v=48129ec0"
+    }
+  }
+  </script>
+  <!-- IMPORTMAP:END -->
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -159,7 +178,7 @@
             <div class="figure">
               <!-- Avatar: /assets/img/VaultBoyOKPose.png (owner-supplied, © Bethesda). Tint + animation in avatar.css. Robot below = fallback. -->
               <figure class="avatar" data-avatar hidden>
-                <picture><source srcset="/assets/img/VaultBoyOKPose.webp" type="image/webp"><img class="avatar__pose" data-pose="0" src="/assets/img/VaultBoyOKPose.png" width="315" height="462" alt="Vault Boy (© Bethesda Softworks)" decoding="async" fetchpriority="high"></picture>
+                <picture><source srcset="/assets/img/VaultBoyOKPose.webp?v=8d65a5f0" type="image/webp"><img class="avatar__pose" data-pose="0" src="/assets/img/VaultBoyOKPose.png?v=9f80a84c" width="315" height="462" alt="Vault Boy (© Bethesda Softworks)" decoding="async" fetchpriority="high"></picture>
                 <span class="avatar__lines" aria-hidden="true"></span>
                 <figcaption class="avatar__notice">Vault Boy © Bethesda Softworks LLC</figcaption>
               </figure>
@@ -235,7 +254,7 @@
           <p>I'm <strong>Ilhan Dieji</strong> (GitHub: <span class="ltr">ilhandieji</span>), a full-stack TypeScript web developer. I build web apps end to end with Next.js, React, NestJS, Prisma and PostgreSQL — Persian-first (RTL) platforms, end-to-end encrypted chat, data playgrounds and my own UI component library.</p>
           <p class="copyright-note">Vault Boy, Fallout and Pip-Boy are trademarks and copyright of Bethesda Softworks LLC, a ZeniMax Media company. All rights to the character belong to Bethesda. Used here as non-commercial fan art; this site is not affiliated with or endorsed by Bethesda.</p>
           <div class="perks">
-            <figure class="avatar avatar--small" data-avatar hidden><picture><source srcset="/assets/img/VaultBoyOKPose.webp" type="image/webp"><img class="avatar__pose" data-pose="0" src="/assets/img/VaultBoyOKPose.png" width="315" height="462" alt="" decoding="async" loading="lazy"></picture><span class="avatar__lines" aria-hidden="true"></span></figure>
+            <figure class="avatar avatar--small" data-avatar hidden><picture><source srcset="/assets/img/VaultBoyOKPose.webp?v=8d65a5f0" type="image/webp"><img class="avatar__pose" data-pose="0" src="/assets/img/VaultBoyOKPose.png?v=9f80a84c" width="315" height="462" alt="" decoding="async" loading="lazy"></picture><span class="avatar__lines" aria-hidden="true"></span></figure>
             <article class="perk" id="signal"><h3><span class="status-dot" data-online-dot></span>Signal <span class="rank" data-online-label>…</span></h3><p data-online-text>Checking GitHub activity…</p></article>
             <article class="perk"><h3>Persian-First Builder <span class="rank">1/1</span></h3><p>Builds right-to-left Persian web apps where RTL is the default, not an afterthought (EveryClinic).</p></article><article class="perk"><h3>Cryptographer <span class="rank">1/1</span></h3><p>Built a real-time chat with end-to-end encryption: Next.js client and NestJS backend.</p></article><article class="perk"><h3>Component Smith <span class="rank">2/3</span></h3><p>Maintains UXU-Ilhan, a copy-paste UI component library with React and vanilla versions of each component.</p></article><article class="perk"><h3>Data Miner <span class="rank">1/1</span></h3><p>F1Lab: Formula 1 seasons from 1950 to today plus an in-browser SQL playground (DuckDB-WASM).</p></article><article class="perk"><h3>Open to Work <span class="rank">★</span></h3><p>Available for freelance and full-time work. Reach out on GitHub.</p></article>
             <!-- EDIT: add resume items (experience, education) as more <article class="perk"> blocks -->
@@ -456,6 +475,6 @@
     <div class="crt__fx crt__vignette"></div>
     <p class="legal">Fan-made UI. Vault Boy © Bethesda Softworks LLC — not affiliated with or endorsed by Bethesda. Music: public domain via Wikimedia Commons. <span data-avatar-credit></span> · <a href="https://github.com/ilhandieji">GitHub</a></p>
   </div>
-  <script type="module" src="/assets/js/main.js"></script>
+  <script type="module" src="/assets/js/main.js?v=9ed9a7bb"></script>
 </body>
 </html>
