@@ -11,6 +11,11 @@ const profile = JSON.parse(await readFile("content/profile.json"));
 const resume = JSON.parse(await readFile("content/resume.json"));
 const { repos } = JSON.parse(await read("assets/data/repos.json"));
 assert.doesNotMatch(sitemap, /pipboy/);
+if (profile.verificationFile) {
+  const file = profile.verificationFile;
+  assert.equal((await read(file)).trim(), "google-site-verification: " + file);
+  assert.ok(!sitemap.includes(file));
+}
 assert.doesNotMatch(await read("robots.txt"), /Disallow:/);
 function* elements(node) {
   if (node.tagName) yield node;
@@ -29,6 +34,12 @@ for (const lang of ["en", "fa"]) {
     ...(resume[lang].pdf ? ["resume/"] : []),
   ]) {
     const html = await read(root + suffix + "index.html");
+    if (profile.verification)
+      assert.ok(
+        html.split("</head>")[0].includes(
+          `<meta name="google-site-verification" content="${profile.verification}">`,
+        ),
+      );
     const url = profile.site + "/" + root + suffix;
     assert.ok(sitemap.includes("<loc>" + url + "</loc>"));
     assert.ok(html.includes('rel="canonical" href="' + url + '"'));

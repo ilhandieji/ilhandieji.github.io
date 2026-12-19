@@ -151,9 +151,12 @@ await emit(
   "404.html",
   '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 — Ilhan Dieji</title><link rel="stylesheet" href="/assets/css/studio.css"><main class="wrap archive"><h1>404</h1><p>Page not found.</p><a href="/">← Ilhan Dieji</a> · <a href="/fa/" lang="fa">صفحه اصلی</a></main></html>',
 );
+if (p.verificationFile && !/^google[a-f0-9]+\.html$/.test(p.verificationFile))
+  throw new Error("Invalid Google verification filename");
 await rm("dist", { recursive: true, force: true });
 for (const path of [
   ...pages,
+  ...(p.verificationFile ? [p.verificationFile] : []),
   "assets",
   "favicon.png",
   "og-image.png",
