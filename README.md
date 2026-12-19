@@ -1,38 +1,30 @@
-# ilhandieji.github.io
+# Ilhan Dieji · ایلحان دیه جی
 
-Personal site of **Ilhan Dieji** (ایلحان دیه جی): full-stack TypeScript developer.
-A green-phosphor CRT interface in plain HTML, CSS and JavaScript. No framework and no build step.
+Bilingual portfolio of a full-stack TypeScript developer. Built with HTML, CSS, ES modules and a small WebGL renderer. No client framework, bundler, server or third-party runtime.
 
-- English (default): https://ilhandieji.github.io/
-- فارسی: https://ilhandieji.github.io/fa/
+| English | فارسی |
+| --- | --- |
+| [Home](https://ilhandieji.github.io/) | [خانه](https://ilhandieji.github.io/fa/) |
+| [Projects](https://ilhandieji.github.io/projects/) | [پروژه‌ها](https://ilhandieji.github.io/fa/projects/) |
+| [Pip-Boy](https://ilhandieji.github.io/pipboy/) | [پیپ‌بوی](https://ilhandieji.github.io/fa/pipboy/) |
 
-## Run locally
-```bash
-python3 -m http.server 4317
+Press Ctrl/⌘ K to search projects, switch languages or copy contact details. Type `fallout` and press Enter to enter the alternate interface. In Pip-Boy use Q/E to change tabs, A/D for sections, T for the terminal, R for the radio and Esc to close overlays.
+
+## Local development
+
+Use Node 24, npm and Python 3. Run from the repository root.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+npm test
+npm run preview
 ```
-Then open http://localhost:4317. Use absolute paths (`/assets/...`), so serve from the repo root.
 
-## Where to edit
-| What | Where |
-|---|---|
-| Bio, SPECIAL, PERKS, tech stack, quests | `index.html` and `fa/index.html` (look for `EDIT:` comments) |
-| Colors, fonts, sizes | `assets/css/tokens.css` |
-| Radio stations | `assets/js/radio.js` + `CREDITS.md` |
-| Terminal commands | `assets/js/terminal-setup.js` |
-| Social links (`sameAs`) | JSON-LD in the `<head>` of both pages |
+Open [localhost](http://127.0.0.1:8247/). The build uses the checked-in snapshot. Run `npm run refresh` before building to update it from the public GitHub API. Never put a token in the frontend.
 
-Repo lists (AID, WORKSHOPS) are refreshed daily by `.github/workflows/refresh-data.yml`
-(`node scripts/refresh-data.mjs`), which also writes them into the HTML for search engines.
-In the browser they are reloaded live from the GitHub API (cached 1 hour).
+With preview running, use `npm run test:browser` in a second terminal. The test uses an installed Chrome binary at `/usr/bin/google-chrome` or `CHROME_PATH` and mocks external network requests.
 
-## Keyboard
-`Q`/`E` tabs · `A`/`D` or ←/→ sections · `W`/`S` or ↑/↓ list · `T` or `` ` `` terminal · `R` radio · `Esc` close.
-On phones: swipe left/right to change tabs.
+Edit `content/`, `templates/` and `assets/`. The build regenerates the HTML snapshots at the repository root and the versioned static publication artifact in `dist/`. The GitHub Actions workflow publishes only the artifact.
 
-## SEO checklist (things code can't do)
-1. Repo **Settings → Pages**: deploy from branch `main`, folder `/`.
-2. Add the site to **Google Search Console** (URL-prefix property `https://ilhandieji.github.io/`), verify with the HTML-tag method (add the meta tag to both pages), then submit `sitemap.xml`.
-3. Do the same in **Bing Webmaster Tools** (it also feeds other AI assistants).
-4. Put `https://ilhandieji.github.io` in your GitHub profile **Website** field.
-5. Create the profile README repo `ilhandieji/ilhandieji` that links to the site.
-6. Use the same name, photo and site link on LinkedIn, X, etc., and add every profile URL to `sameAs` in the JSON-LD of both pages. Consistent identity across sites is what lets Google and Gemini connect "Ilhan Dieji" to you.
+[Maintenance guide](docs/MAINTENANCE.md) · [Future Lab](docs/LAB-PLAN.md) · [Credits](CREDITS.md)

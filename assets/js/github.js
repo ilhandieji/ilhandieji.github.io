@@ -14,17 +14,25 @@ function readCache(key) {
   try {
     const hit = JSON.parse(localStorage.getItem(key) ?? "null");
     return hit && Date.now() - hit.at < CACHE_MS ? hit.data : null;
-  } catch { return null; }
+  } catch {
+    return null;
+  }
 }
 function writeCache(key, data) {
-  try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), data })); } catch { /* private mode */ }
+  try {
+    localStorage.setItem(key, JSON.stringify({ at: Date.now(), data }));
+  } catch {
+    /* private mode */
+  }
 }
 
 async function getJson(path) {
   const key = `gh:${path}`;
   const cached = readCache(key);
   if (cached) return cached;
-  const res = await fetch(`${API}${path}`, { headers: { Accept: "application/vnd.github+json" } });
+  const res = await fetch(`${API}${path}`, {
+    headers: { Accept: "application/vnd.github+json" },
+  });
   if (!res.ok) throw new Error(`GitHub ${res.status}`);
   const data = await res.json();
   writeCache(key, data);
@@ -36,7 +44,8 @@ async function loadSnapshot() {
   return res.json();
 }
 
-const setAll = (selector, text) => document.querySelectorAll(selector).forEach((el) => (el.textContent = text));
+const setAll = (selector, text) =>
+  document.querySelectorAll(selector).forEach((el) => (el.textContent = text));
 
 function renderNumbers(user, repos) {
   const own = repos.filter((r) => !r.fork);
@@ -44,8 +53,16 @@ function renderNumbers(user, repos) {
   setAll('[data-stat="repos"]', formatNumber(user.public_repos ?? own.length));
   setAll('[data-stat="stars"]', formatNumber(stars));
   setAll('[data-stat="followers"]', formatNumber(user.followers ?? 0));
-  setAll('[data-stat="since"]', new Intl.DateTimeFormat(lang === "fa" ? "fa-IR" : "en-US", { year: "numeric" }).format(new Date(user.created_at)));
-  const last = own.map((r) => r.pushed_at).sort().at(-1);
+  setAll(
+    '[data-stat="since"]',
+    new Intl.DateTimeFormat(lang === "fa" ? "fa-IR" : "en-US", {
+      year: "numeric",
+    }).format(new Date(user.created_at)),
+  );
+  const last = own
+    .map((r) => r.pushed_at)
+    .sort()
+    .at(-1);
   if (last) setAll('[data-stat="lastpush"]', timeAgo(last));
 }
 
@@ -68,30 +85,40 @@ async function renderLanguages(repos) {
   if (!box) return;
   const totals = {};
   const own = repos.filter((r) => !r.fork).slice(0, 10);
-  const results = await Promise.allSettled(own.map((r) => getJson(`/repos/${USER}/${r.name}/languages`)));
-  for (const r of results) if (r.status === "fulfilled") for (const [k, v] of Object.entries(r.value)) totals[k] = (totals[k] || 0) + v;
+  const results = await Promise.allSettled(
+    own.map((r) => getJson(`/repos/${USER}/${r.name}/languages`)),
+  );
+  for (const r of results)
+    if (r.status === "fulfilled")
+      for (const [k, v] of Object.entries(r.value))
+        totals[k] = (totals[k] || 0) + v;
   const sum = Object.values(totals).reduce((a, b) => a + b, 0);
   if (!sum) {
-    for (const r of own) if (r.language) totals[r.language] = (totals[r.language] || 0) + 1;
+    for (const r of own)
+      if (r.language) totals[r.language] = (totals[r.language] || 0) + 1;
   }
   const all = Object.values(totals).reduce((a, b) => a + b, 0) || 1;
-  const rows = Object.entries(totals).sort((a, b) => b[1] - a[1]).slice(0, 6);
-  box.replaceChildren(...rows.map(([name, bytes]) => {
-    const pct = Math.round((bytes / all) * 100);
-    const row = document.createElement("div");
-    row.className = "lang";
-    const label = document.createElement("span");
-    label.className = "ltr";
-    label.textContent = name;
-    const bar = document.createElement("div");
-    bar.className = "bar";
-    bar.style.setProperty("--v", `${pct}%`);
-    bar.append(document.createElement("i"));
-    const value = document.createElement("span");
-    value.textContent = `${formatNumber(pct)}%`;
-    row.append(label, bar, value);
-    return row;
-  }));
+  const rows = Object.entries(totals)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6);
+  box.replaceChildren(
+    ...rows.map(([name, bytes]) => {
+      const pct = Math.round((bytes / all) * 100);
+      const row = document.createElement("div");
+      row.className = "lang";
+      const label = document.createElement("span");
+      label.className = "ltr";
+      label.textContent = name;
+      const bar = document.createElement("div");
+      bar.className = "bar";
+      bar.style.setProperty("--v", `${pct}%`);
+      bar.append(document.createElement("i"));
+      const value = document.createElement("span");
+      value.textContent = `${formatNumber(pct)}%`;
+      row.append(label, bar, value);
+      return row;
+    }),
+  );
 }
 
 function renderHeatmap(events) {
@@ -107,7 +134,11 @@ function renderHeatmap(events) {
   start.setUTCHours(0, 0, 0, 0);
   start.setUTCDate(start.getUTCDate() - (HEATMAP_DAYS - 1) - start.getUTCDay());
   const cells = [];
-  for (let d = new Date(start); d <= new Date(); d.setUTCDate(d.getUTCDate() + 1)) {
+  for (
+    let d = new Date(start);
+    d <= new Date();
+    d.setUTCDate(d.getUTCDate() + 1)
+  ) {
     const key = d.toISOString().slice(0, 10);
     const n = counts.get(key) || 0;
     const cell = document.createElement("i");
@@ -123,15 +154,23 @@ function renderSignal(events) {
   const age = last ? Date.now() - new Date(last).getTime() : Infinity;
   const state = age < ONLINE_MS ? "online" : age < AWAY_MS ? "away" : "offline";
   setAll("[data-online-label]", t[state]);
-  document.querySelectorAll("[data-online-dot]").forEach((dot) => dot.classList.toggle("is-on", state === "online"));
-  setAll("[data-online-text]", last ? t.activeAgo(timeAgo(last)) : t.noActivity);
+  document
+    .querySelectorAll("[data-online-dot]")
+    .forEach((dot) => dot.classList.toggle("is-on", state === "online"));
+  setAll(
+    "[data-online-text]",
+    last ? t.activeAgo(timeAgo(last)) : t.noActivity,
+  );
 }
 
 /** Loads everything; `onRender` re-binds list behaviour after the repo lists are replaced. */
 export async function initGithub({ onRender } = {}) {
   let user, repos;
   try {
-    [user, repos] = await Promise.all([getJson(`/users/${USER}`), getJson(`/users/${USER}/repos?per_page=100&sort=pushed`)]);
+    [user, repos] = await Promise.all([
+      getJson(`/users/${USER}`),
+      getJson(`/users/${USER}/repos?per_page=100&sort=pushed`),
+    ]);
   } catch {
     const snap = await loadSnapshot().catch(() => null);
     if (!snap) return;

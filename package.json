@@ -1,0 +1,16 @@
+{
+  "name": "ilhan-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "refresh": "node scripts/refresh-data.mjs",
+    "test": "node scripts/validate.mjs",
+    "test:browser": "node scripts/browser-test.mjs",
+    "preview": "python3 -m http.server 8247 --bind 127.0.0.1 --directory dist"
+  },
+  "devDependencies": {
+    "parse5": "^8.0.0",
+    "playwright-core": "^1.66.1"
+  }
+}

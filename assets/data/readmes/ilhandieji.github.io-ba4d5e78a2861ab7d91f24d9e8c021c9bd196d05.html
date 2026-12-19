@@ -1,0 +1,57 @@
+<div id="ilhandieji.github.io-readme" dir="auto"><article dir="auto"><div dir="auto"><h3 id="ilhandieji.github.io-ilhandiejigithubio" dir="auto">ilhandieji.github.io</h3></div>
+<p dir="auto">Personal site of <strong dir="auto">Ilhan Dieji</strong> (ایلحان دیه جی): full-stack TypeScript developer.
+A green-phosphor CRT interface in plain HTML, CSS and JavaScript. No framework and no build step.</p>
+<ul dir="auto">
+<li dir="auto">English (default): <a href="https://ilhandieji.github.io/" rel="noopener noreferrer" dir="auto">https://ilhandieji.github.io/</a></li>
+<li dir="auto">فارسی: <a href="https://ilhandieji.github.io/fa/" rel="noopener noreferrer" dir="auto">https://ilhandieji.github.io/fa/</a></li>
+</ul>
+<div dir="auto"><h2 id="ilhandieji.github.io-run-locally" dir="auto">Run locally</h2></div>
+<div dir="auto"><pre dir="ltr">python3 -m http.server 4317</pre></div>
+<p dir="auto">Then open <a href="http://localhost:4317/" rel="noopener noreferrer" dir="auto">http://localhost:4317</a>. Use absolute paths (<code dir="ltr">/assets/...</code>), so serve from the repo root.</p>
+<div dir="auto"><h2 id="ilhandieji.github.io-where-to-edit" dir="auto">Where to edit</h2></div>
+<table dir="auto">
+<thead dir="auto">
+<tr dir="auto">
+<th dir="auto">What</th>
+<th dir="auto">Where</th>
+</tr>
+</thead>
+<tbody dir="auto">
+<tr dir="auto">
+<td dir="auto">Bio, SPECIAL, PERKS, tech stack, quests</td>
+<td dir="auto"><code dir="ltr">index.html</code> and <code dir="ltr">fa/index.html</code> (look for <code dir="ltr">EDIT:</code> comments)</td>
+</tr>
+<tr dir="auto">
+<td dir="auto">Colors, fonts, sizes</td>
+<td dir="auto"><code dir="ltr">assets/css/tokens.css</code></td>
+</tr>
+<tr dir="auto">
+<td dir="auto">Radio stations</td>
+<td dir="auto"><code dir="ltr">assets/js/radio.js</code> + <code dir="ltr">CREDITS.md</code></td>
+</tr>
+<tr dir="auto">
+<td dir="auto">Terminal commands</td>
+<td dir="auto"><code dir="ltr">assets/js/terminal-setup.js</code></td>
+</tr>
+<tr dir="auto">
+<td dir="auto">Social links (<code dir="ltr">sameAs</code>)</td>
+<td dir="auto">JSON-LD in the <code dir="ltr">&lt;head&gt;</code> of both pages</td>
+</tr>
+</tbody>
+</table>
+<p dir="auto">Repo lists (AID, WORKSHOPS) are refreshed daily by <code dir="ltr">.github/workflows/refresh-data.yml</code>
+(<code dir="ltr">node scripts/refresh-data.mjs</code>), which also writes them into the HTML for search engines.
+In the browser they are reloaded live from the GitHub API (cached 1 hour).</p>
+<div dir="auto"><h2 id="ilhandieji.github.io-keyboard" dir="auto">Keyboard</h2></div>
+<p dir="auto"><code dir="ltr">Q</code>/<code dir="ltr">E</code> tabs · <code dir="ltr">A</code>/<code dir="ltr">D</code> or ←/→ sections · <code dir="ltr">W</code>/<code dir="ltr">S</code> or ↑/↓ list · <code dir="ltr">T</code> or <code dir="ltr">`</code> terminal · <code dir="ltr">R</code> radio · <code dir="ltr">Esc</code> close.
+On phones: swipe left/right to change tabs.</p>
+<div dir="auto"><h2 id="ilhandieji.github.io-seo-checklist-things-code-cant-do" dir="auto">SEO checklist (things code can&#39;t do)</h2></div>
+<ol dir="auto">
+<li dir="auto">Repo <strong dir="auto">Settings → Pages</strong>: deploy from branch <code dir="ltr">main</code>, folder <code dir="ltr">/</code>.</li>
+<li dir="auto">Add the site to <strong dir="auto">Google Search Console</strong> (URL-prefix property <code dir="ltr">https://ilhandieji.github.io/</code>), verify with the HTML-tag method (add the meta tag to both pages), then submit <code dir="ltr">sitemap.xml</code>.</li>
+<li dir="auto">Do the same in <strong dir="auto">Bing Webmaster Tools</strong> (it also feeds other AI assistants).</li>
+<li dir="auto">Put <code dir="ltr">https://ilhandieji.github.io</code> in your GitHub profile <strong dir="auto">Website</strong> field.</li>
+<li dir="auto">Create the profile README repo <code dir="ltr">ilhandieji/ilhandieji</code> that links to the site.</li>
+<li dir="auto">Use the same name, photo and site link on LinkedIn, X, etc., and add every profile URL to <code dir="ltr">sameAs</code> in the JSON-LD of both pages. Consistent identity across sites is what lets Google and Gemini connect &quot;Ilhan Dieji&quot; to you.</li>
+</ol>
+</article></div>

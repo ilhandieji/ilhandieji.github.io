@@ -83,3 +83,9 @@
 @media (prefers-reduced-motion: reduce) {
   .avatar, .avatar__pose, .avatar__lines, .avatar.is-glitch .avatar__pose { animation: none !important; }
 }
+
+/* Contain intrinsic picture dimensions in the available status row. */
+.figure {grid-template-rows:minmax(0,1fr)}
+.figure .avatar {min-height:0;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);max-width:70%}
+.figure .avatar__pose {min-height:0;min-width:0}
+.figure .avatar__notice {white-space:nowrap;inset-inline:-75%}

@@ -1,37 +1,60 @@
-name: Refresh GitHub data
-
+name: Build portfolio and publish Pages
 on:
   schedule:
-    - cron: "17 3 * * *" # daily
+    - cron: "17 3 * * *"
   push:
     branches: [main]
-    paths-ignore: ["assets/data/repos.json"]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: refresh-data
-  cancel-in-progress: true
+  group: portfolio-pages
+  cancel-in-progress: false
 
 jobs:
-  refresh:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-      - name: Fetch repos and bake them into the pages
-        run: node scripts/refresh-data.mjs
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - uses: actions/cache/restore@v4
+        with:
+          path: assets/data
+          key: snapshots-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: snapshots-v1-
+      - id: refresh
+        run: npm run refresh
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Version asset links (cache-busting)
-        run: node scripts/stamp-assets.mjs
-      - name: Commit if anything changed
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/data/repos.json index.html fa/index.html 404.html
-          git diff --cached --quiet || (git commit -m "chore: refresh GitHub data" && git push)
+      - run: npm run build && npm test
+      - uses: actions/cache/save@v4
+        if: steps.refresh.outcome == 'success'
+        with:
+          path: assets/data
+          key: snapshots-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  publish:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

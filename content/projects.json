@@ -1,0 +1,46 @@
+{
+  "featured": ["everyclinic", "f1lab", "uxu-ilhan"],
+  "entries": {
+    "everyclinic": {
+      "title": "EveryClinic",
+      "image": "/assets/images/clinic.webp",
+      "stack": "Next.js · PostgreSQL · Prisma",
+      "en": "A Persian-first clinic platform for booking visits, managing care records and messaging. Built with synthetic data.",
+      "fa": "سامانه فارسی مدیریت مطب برای رزرو نوبت، پرونده درمان و پیام‌رسانی با داده‌های نمایشی."
+    },
+    "f1lab": {
+      "title": "F1Lab",
+      "image": "/assets/images/f1.webp",
+      "stack": "Next.js · DuckDB-WASM · PostgreSQL",
+      "en": "An interactive Formula 1 archive spanning seasons since 1950, with a SQL playground that runs in the browser.",
+      "fa": "آرشیو تعاملی فصل‌های فرمول یک از سال ۱۹۵۰ با محیط اجرای SQL در مرورگر."
+    },
+    "uxu-ilhan": {
+      "title": "UXU-Ilhan",
+      "demo": "https://uxu-ilhan.vercel.app",
+      "stack": "React · TypeScript · Tailwind CSS",
+      "en": "A library of customizable UI components with live previews and separate React and vanilla implementations.",
+      "fa": "کتابخانه کامپوننت‌های قابل شخصی‌سازی با پیش‌نمایش زنده و نسخه‌های مستقل React و Vanilla."
+    },
+    "encrypted-realtime-chat": {
+      "title": "Relay",
+      "stack": "Next.js · NestJS · PostgreSQL",
+      "en": "A messaging project with a Next.js client and a NestJS API.",
+      "fa": "پروژه پیام‌رسان با کلاینت Next.js و سرویس NestJS."
+    },
+    "ilhandieji.github.io": {
+      "title": "Portfolio",
+      "stack": "HTML · CSS · JavaScript",
+      "en": "My bilingual portfolio and interactive interface experiments.",
+      "fa": "پورتفولیوی دوزبانه و تجربه‌های تعاملی من."
+    },
+    "goozle": {
+      "en": "An experimental search homepage.",
+      "fa": "صفحه آزمایشی یک موتور جست‌وجو."
+    },
+    "fannot-control": {
+      "en": "A playful Windows desktop experiment.",
+      "fa": "یک تجربه سرگرم‌کننده برای ویندوز."
+    }
+  }
+}

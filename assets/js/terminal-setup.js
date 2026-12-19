@@ -23,7 +23,7 @@ function reposFromPage() {
 }
 
 export function terminalOptions({ go, radio, close, lang }) {
-  const other = lang === "fa" ? "/" : "/fa/";
+  const other = lang === "fa" ? "/pipboy/" : "/fa/pipboy/";
   const commands = {
     whoami: {
       group: "system", usage: "whoami", description: "who is Ilhan Dieji",
@@ -92,7 +92,7 @@ export function terminalOptions({ go, radio, close, lang }) {
     ],
     placeholder: "help · whoami · repos · goto special",
     site: { name: "ilhandieji.github.io", version: "v1.0.0", language: "HTML · CSS · JavaScript" },
-    pages: [{ path: "/", title: "english" }, { path: "/fa/", title: "persian" }],
+    pages: [{ path: "/pipboy/", title: "english" }, { path: "/fa/pipboy/", title: "persian" }],
     fastfetchArt: BANNER,
     showcase: {
       ifconfig: ["pip0: flags=4163<UP,RUNNING>  mtu 1500", "        inet 10.0.0.101  (wasteland mesh)"],

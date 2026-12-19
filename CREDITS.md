@@ -27,3 +27,11 @@ Songs from the 1930s–40s (e.g. "I Don't Want to Set the World on Fire", 1941) 
 ## Code
 - Terminal: ported from my own UXU-Ilhan component library (`components/terminal/vanilla`).
 - Fonts: Roboto Condensed, Share Tech Mono, Vazirmatn (Google Fonts, SIL Open Font License).
+
+## Studio
+
+- Space Grotesk and IBM Plex Mono, Latin WOFF2 subsets from Fontsource. The OFL licenses are stored in assets/fonts.
+- [Estedad](https://github.com/aminabedi68/Estedad) by Amin Abedi, variable WOFF2. See assets/fonts/estedad-LICENSE.
+- Command palette keyboard handling and magnetic button proximity logic adapted from the Vanilla components in [ilhandieji/UXU-Ilhan](https://github.com/ilhandieji/UXU-Ilhan).
+- Project previews from [EveryClinic](https://github.com/ilhandieji/everyclinic/blob/main/docs/screenshots/home-light.jpg) and [F1Lab](https://github.com/ilhandieji/F1Lab/blob/main/docs/screenshots/home.jpg). EveryClinic uses synthetic demo data.
+- The ID mesh is generated locally by scripts/monogram.mjs. The Open Graph preview and favicon were rendered from the portfolio design.

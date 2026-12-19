@@ -1,0 +1,96 @@
+<div id="encrypted-realtime-chat-readme" dir="auto"><article dir="auto"><div dir="auto"><h3 id="encrypted-realtime-chat-relay" dir="auto">Relay</h3></div>
+<p dir="auto">Relay is a realtime messaging application. This repository is a <strong dir="auto">pnpm monorepo</strong> with two independent applications:</p>
+<table dir="auto">
+<thead dir="auto">
+<tr dir="auto">
+<th dir="auto">App</th>
+<th dir="auto">Path</th>
+<th dir="auto">Tech</th>
+<th dir="auto">Hosted on</th>
+</tr>
+</thead>
+<tbody dir="auto">
+<tr dir="auto">
+<td dir="auto">Web</td>
+<td dir="auto"><a href="https://github.com/ilhandieji/Encrypted-RealTime-Chat/blob/main/apps/web" rel="noopener noreferrer" dir="auto"><code dir="ltr">apps/web</code></a></td>
+<td dir="auto">Next.js 16 (App Router), React 19, Tailwind CSS 4, shadcn/ui</td>
+<td dir="auto">Vercel</td>
+</tr>
+<tr dir="auto">
+<td dir="auto">API</td>
+<td dir="auto"><a href="https://github.com/ilhandieji/Encrypted-RealTime-Chat/blob/main/apps/api" rel="noopener noreferrer" dir="auto"><code dir="ltr">apps/api</code></a></td>
+<td dir="auto">NestJS 12 (ESM), Prisma ORM 7, PostgreSQL, Swagger</td>
+<td dir="auto">Railway (Docker)</td>
+</tr>
+</tbody>
+</table>
+<p dir="auto">Local dev uses <strong dir="auto">PostgreSQL 18 and Valkey (Redis-compatible) installed on your machine</strong> — no Docker needed. A Docker Compose alternative lives in <a href="https://github.com/ilhandieji/Encrypted-RealTime-Chat/blob/main/infrastructure" rel="noopener noreferrer" dir="auto"><code dir="ltr">infrastructure/</code></a>.</p>
+<blockquote dir="auto">
+<p dir="auto">Status: <strong dir="auto">initialization complete, no product features yet.</strong> Messaging, auth, conversations, presence etc. are built next.</p>
+</blockquote>
+<div dir="auto"><h2 id="encrypted-realtime-chat-prerequisites" dir="auto">Prerequisites</h2></div>
+<ul dir="auto">
+<li dir="auto">Node.js <code dir="ltr">&gt;= 24.11</code> (developed on 24.18)</li>
+<li dir="auto">pnpm <code dir="ltr">12.15.0</code> (<code dir="ltr">corepack enable</code> picks it up from <code dir="ltr">packageManager</code>)</li>
+<li dir="auto">PostgreSQL 18 and Valkey (or Redis) running locally — see <a href="https://github.com/ilhandieji/Encrypted-RealTime-Chat/blob/main/docs/setup-guide.md" rel="noopener noreferrer" dir="auto">setup guide</a></li>
+<li dir="auto">Docker is optional (only for the Compose alternative and for building the API image)</li>
+</ul>
+<div dir="auto"><h2 id="encrypted-realtime-chat-quick-start" dir="auto">Quick start</h2></div>
+<div dir="auto"><pre dir="ltr">pnpm install
+cp infrastructure/.env.example infrastructure/.env   <span dir="auto"><span dir="auto">#</span> set POSTGRES_PASSWORD (used for the DB role)</span>
+cp apps/api/.env.example apps/api/.env               <span dir="auto"><span dir="auto">#</span> same password in DATABASE_URL</span>
+cp apps/web/.env.example apps/web/.env.local
+bash infrastructure/host-postgres-init.sh            <span dir="auto"><span dir="auto">#</span> once: create role + database on local Postgres</span>
+pnpm dev</pre></div>
+<ul dir="auto">
+<li dir="auto">Web: <a href="http://localhost:3000/" rel="noopener noreferrer" dir="auto">http://localhost:3000</a></li>
+<li dir="auto">API health: <a href="http://localhost:4000/api/v1/health" rel="noopener noreferrer" dir="auto">http://localhost:4000/api/v1/health</a> · readiness: <code dir="ltr">/api/v1/health/ready</code></li>
+<li dir="auto">Swagger UI: <a href="http://localhost:4000/api/docs" rel="noopener noreferrer" dir="auto">http://localhost:4000/api/docs</a></li>
+</ul>
+<div dir="auto"><h2 id="encrypted-realtime-chat-root-scripts" dir="auto">Root scripts</h2></div>
+<table dir="auto">
+<thead dir="auto">
+<tr dir="auto">
+<th dir="auto">Command</th>
+<th dir="auto">What it does</th>
+</tr>
+</thead>
+<tbody dir="auto">
+<tr dir="auto">
+<td dir="auto"><code dir="ltr">pnpm dev</code></td>
+<td dir="auto">Runs <code dir="ltr">dev</code> in every app in parallel (<code dir="ltr">dev:web</code>, <code dir="ltr">dev:api</code> for one)</td>
+</tr>
+<tr dir="auto">
+<td dir="auto"><code dir="ltr">pnpm build</code></td>
+<td dir="auto">Production build of all apps</td>
+</tr>
+<tr dir="auto">
+<td dir="auto"><code dir="ltr">pnpm lint</code></td>
+<td dir="auto">ESLint (web), oxlint (api)</td>
+</tr>
+<tr dir="auto">
+<td dir="auto"><code dir="ltr">pnpm typecheck</code></td>
+<td dir="auto"><code dir="ltr">tsc --noEmit</code> in every app</td>
+</tr>
+<tr dir="auto">
+<td dir="auto"><code dir="ltr">pnpm test</code></td>
+<td dir="auto">Vitest unit tests (api)</td>
+</tr>
+<tr dir="auto">
+<td dir="auto"><code dir="ltr">pnpm docker:up</code> / <code dir="ltr">docker:down</code> / <code dir="ltr">docker:logs</code></td>
+<td dir="auto">Optional: Postgres + Redis in Docker Compose instead of local services</td>
+</tr>
+</tbody>
+</table>
+<div dir="auto"><h2 id="encrypted-realtime-chat-documentation" dir="auto">Documentation</h2></div>
+<ul dir="auto">
+<li dir="auto"><a href="https://github.com/ilhandieji/Encrypted-RealTime-Chat/blob/main/docs/privacy-model.md" rel="noopener noreferrer" dir="auto">Privacy model</a> — E2EE (MLS), what the server stores and never stores</li>
+<li dir="auto"><a href="https://github.com/ilhandieji/Encrypted-RealTime-Chat/blob/main/docs/security-review.md" rel="noopener noreferrer" dir="auto">Security review</a> — internal review, known limitations, checklist for an external audit</li>
+<li dir="auto"><a href="https://github.com/ilhandieji/Encrypted-RealTime-Chat/blob/main/BACKEND_ROADMAP.md" rel="noopener noreferrer" dir="auto">Backend roadmap</a> — every frontend feature the API still needs, in phases</li>
+<li dir="auto"><a href="https://github.com/ilhandieji/Encrypted-RealTime-Chat/blob/main/docs/architecture.md" rel="noopener noreferrer" dir="auto">Architecture</a></li>
+<li dir="auto"><a href="https://github.com/ilhandieji/Encrypted-RealTime-Chat/blob/main/docs/setup-guide.md" rel="noopener noreferrer" dir="auto">Setup guide</a></li>
+<li dir="auto"><a href="https://github.com/ilhandieji/Encrypted-RealTime-Chat/blob/main/docs/backend-guide.md" rel="noopener noreferrer" dir="auto">Backend guide</a> — file-by-file map of the NestJS API</li>
+<li dir="auto"><a href="https://github.com/ilhandieji/Encrypted-RealTime-Chat/blob/main/docs/database-design.md" rel="noopener noreferrer" dir="auto">Database design</a></li>
+<li dir="auto"><a href="https://github.com/ilhandieji/Encrypted-RealTime-Chat/blob/main/docs/deployment.md" rel="noopener noreferrer" dir="auto">Deployment</a></li>
+</ul>
+</article></div>

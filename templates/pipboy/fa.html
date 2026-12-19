@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ilhan Dieji · Pip-Boy</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.github.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Share+Tech+Mono&family=Vazirmatn:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/crt.css">
+  <link rel="stylesheet" href="/assets/css/pipboy.css">
+  <link rel="stylesheet" href="/assets/css/terminal.css">
+  <link rel="stylesheet" href="/assets/css/avatar.css">
+  <link rel="stylesheet" href="/assets/css/rtl.css">
+  <script>document.documentElement.classList.add("js")</script>
+  
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="pip-duo" color-interpolation-filters="sRGB">
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.04 0.06 0.08 0.10"/>
+        <feFuncG type="table" tableValues="0.16 0.62 0.9 1"/>
+        <feFuncB type="table" tableValues="0.04 0.06 0.08 0.10"/>
+      </feComponentTransfer>
+    </filter>
+  </svg>
+  <a class="skip" href="#main">رفتن به محتوا</a>
+  <div class="crt" id="crt">
+    <div class="crt__content">
+      <nav class="tabs" aria-label="Sections"><a class="tab" href="#stat" data-tab="stat">وضعیت</a><a class="tab" href="#special" data-tab="special">S.P.E.C.I.A.L.</a><a class="tab" href="#inv" data-tab="inv">کوله</a><a class="tab" href="#data" data-tab="data">داده</a><a class="tab" href="#map" data-tab="map">نقشه</a><a class="tab" href="#radio" data-tab="radio">رادیو</a></nav>
+      <div class="subtabs" data-subtabs="stat"><a class="subtab" href="#stat/status" data-sub="status">معرفی</a><a class="subtab" href="#stat/perks" data-sub="perks">امتیازها</a></div>
+      <div class="subtabs" data-subtabs="special" hidden></div>
+      <div class="subtabs" data-subtabs="inv" hidden><a class="subtab" href="#inv/weapons" data-sub="weapons" title="تکنولوژی‌ها">سلاح‌ها</a><a class="subtab" href="#inv/apparel" data-sub="apparel" title="ابزارها">تجهیزات</a><a class="subtab" href="#inv/aid" data-sub="aid" title="مخزن‌ها">مخزن‌ها</a></div>
+      <div class="subtabs" data-subtabs="data" hidden><a class="subtab" href="#data/quests" data-sub="quests">مأموریت‌ها</a><a class="subtab" href="#data/workshops" data-sub="workshops">کارگاه‌ها</a><a class="subtab" href="#data/stats" data-sub="stats">آمار</a></div>
+      <div class="subtabs" data-subtabs="map" hidden></div>
+      <div class="subtabs" data-subtabs="radio" hidden></div>
+
+      <main id="main" class="viewport">
+        <noscript><p>جاوااسکریپت خاموش است: همه‌ی بخش‌ها در یک صفحه نمایش داده می‌شوند.</p></noscript>
+
+        <!-- ===== STAT / STATUS ===== -->
+        <section class="panel" id="stat-status" data-panel="stat/status">
+          <div class="status">
+            <div class="figure">
+              <!-- Avatar: /assets/img/VaultBoyOKPose.png (owner-supplied, © Bethesda). Tint + animation in avatar.css. Robot below = fallback. -->
+              <figure class="avatar" data-avatar hidden>
+                <picture><source srcset="/assets/img/VaultBoyOKPose.webp" type="image/webp"><img class="avatar__pose" data-pose="0" src="/assets/img/VaultBoyOKPose.png" width="315" height="462" alt="Vault Boy (© Bethesda Softworks)" decoding="async" fetchpriority="high"></picture>
+                <span class="avatar__lines" aria-hidden="true"></span>
+                <figcaption class="avatar__notice">Vault Boy © Bethesda Softworks LLC</figcaption>
+              </figure>
+              <div class="avatar-fallback" data-avatar-fallback><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 330" class="mascot" role="img" aria-label="Unit IL-4N, an original retro robot mascot waving" fill="#0f1a0e" stroke="#1aff1a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <g class="m-bob">
+    <!-- antenna -->
+    <path d="M110 34V14" fill="none"/><circle class="m-led" cx="110" cy="10" r="6" fill="#1aff1a"/>
+    <!-- ears / bolts -->
+    <circle cx="56" cy="70" r="9"/><circle cx="164" cy="70" r="9"/>
+    <!-- head -->
+    <rect x="62" y="34" width="96" height="74" rx="26"/>
+    <rect x="76" y="48" width="68" height="44" rx="14"/>
+    <g class="m-eyes" fill="#1aff1a" stroke="none"><ellipse cx="96" cy="67" rx="6" ry="8"/><ellipse cx="124" cy="67" rx="6" ry="8"/></g>
+    <path d="M97 80q13 9 26 0" fill="none"/>
+    <!-- neck + body -->
+    <path d="M100 108v10h20v-10"/>
+    <rect x="64" y="118" width="92" height="98" rx="18"/>
+    <rect x="82" y="134" width="56" height="34" rx="6"/>
+    <path class="m-dial" d="M110 160l12-14" fill="none"/>
+    <circle cx="110" cy="160" r="3" fill="#1aff1a"/>
+    <circle cx="90" cy="190" r="5"/><circle cx="110" cy="190" r="5"/><circle cx="130" cy="190" r="5"/>
+    <!-- left arm (resting) -->
+    <path d="M64 136c-22 10-28 34-26 58" fill="none"/><circle cx="38" cy="204" r="10"/>
+    <!-- right arm (waving) -->
+    <g class="m-wave"><path d="M156 136c22-6 30-28 30-52" fill="none"/><path d="M178 76l8-10 8 10" fill="none"/><circle cx="186" cy="80" r="10"/></g>
+    <!-- legs -->
+    <rect x="80" y="216" width="20" height="62" rx="8"/><rect x="120" y="216" width="20" height="62" rx="8"/>
+    <path d="M70 296c0-14 10-18 20-18h12v18z"/><path d="M150 296c0-14-10-18-20-18h-12v18z"/>
+  </g>
+  <style>
+    .m-bob{animation:m-bob 3.2s ease-in-out infinite}
+    .m-wave{transform-origin:156px 136px;animation:m-wave 2.4s ease-in-out infinite}
+    .m-eyes{transform-origin:110px 67px;animation:m-blink 5s infinite}
+    .m-led{animation:m-led 1.8s steps(2) infinite}
+    .m-dial{transform-origin:110px 160px;animation:m-dial 4s ease-in-out infinite}
+    @keyframes m-bob{50%{transform:translateY(3px)}}
+    @keyframes m-wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-10deg)}}
+    @keyframes m-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+    @keyframes m-led{50%{opacity:.25}}
+    @keyframes m-dial{50%{transform:rotate(-70deg)}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+</svg>
+</div>
+              <div class="limb limb--head"><div class="bar" style="--v:100%"><i></i></div></div>
+              <div class="limb limb--la"><div class="bar" style="--v:100%"><i></i></div></div>
+              <div class="limb limb--ra"><div class="bar" style="--v:100%"><i></i></div></div>
+              <div class="limb limb--ll"><div class="bar" style="--v:100%"><i></i></div></div>
+              <div class="limb limb--rl"><div class="bar" style="--v:100%"><i></i></div></div>
+              <div class="limb limb--body"><div class="bar" style="--v:72%"><i></i></div></div>
+            </div>
+            <div class="chips"><div class="chip"><span data-stat="repos">–</span><small>مخزن</small></div><div class="chip"><span data-stat="stars">–</span><small>ستاره</small></div><div class="chip"><span data-stat="followers">–</span><small>دنبال‌کننده</small></div><div class="chip"><span data-stat="since">–</span><small>از سال</small></div></div>
+            <div class="whoami">
+              <h1>{{NAME}}</h1><p>{{ROLE}}</p>
+            </div>
+          </div>
+          <p class="sr-only">من <strong>ایلحان دیه جی</strong> (Ilhan Dieji، در گیت‌هاب: <span class="ltr">ilhandieji</span>) هستم؛ توسعه‌دهنده‌ی فول‌استک TypeScript. وب‌اپلیکیشن‌ها را از صفر تا انتها با <bdi dir="ltr">{{TECH}}</bdi> می‌سازم: پلتفرم‌های فارسی و راست‌چین، پیام‌رسان، ابزارهای داده و کتابخانه‌ی کامپوننت شخصی خودم.</p>
+        </section>
+
+        <!-- ===== S.P.E.C.I.A.L. ===== -->
+        <section class="panel special" id="special" data-panel="special">
+          <h2 class="sr-only">S.P.E.C.I.A.L.</h2>
+          <!-- EDIT: values 1-10 and descriptions come from your resume -->
+          <div class="split">
+          <ul class="list" role="listbox" aria-label="SPECIAL"><li><button class="item" role="option" aria-controls="sp-S" id="sp-S-btn"><span class="special__letter">S</span>قدرت<span class="val">8</span></button></li><li><button class="item" role="option" aria-controls="sp-P" id="sp-P-btn"><span class="special__letter">P</span>دقت<span class="val">8</span></button></li><li><button class="item" role="option" aria-controls="sp-E" id="sp-E-btn"><span class="special__letter">E</span>استقامت<span class="val">7</span></button></li><li><button class="item" role="option" aria-controls="sp-C" id="sp-C-btn"><span class="special__letter">C</span>کاریزما<span class="val">6</span></button></li><li><button class="item" role="option" aria-controls="sp-I" id="sp-I-btn"><span class="special__letter">I</span>هوش<span class="val">9</span></button></li><li><button class="item" role="option" aria-controls="sp-A" id="sp-A-btn"><span class="special__letter">A</span>چابکی<span class="val">8</span></button></li><li><button class="item" role="option" aria-controls="sp-L" id="sp-L-btn"><span class="special__letter">L</span>شانس<span class="val">10</span></button></li></ul>
+          <div class="detail"><article id="sp-S" class="sp-detail"><div class="detail__art"><span class="special__big" aria-hidden="true">S</span></div><h3>S — قدرت · 8/10</h3><div class="bar" style="--v:80%"><i></i></div><p class="detail__desc">قدرت بک‌اند: APIهای NestJS، طراحی دیتابیس PostgreSQL، مدل‌های Prisma و server actionهایی که بار واقعی را تحمل می‌کنند.</p></article><article id="sp-P" class="sp-detail"><div class="detail__art"><span class="special__big" aria-hidden="true">P</span></div><h3>P — دقت · 8/10</h3><div class="bar" style="--v:80%"><i></i></div><p class="detail__desc">چشم دقیق برای رابط کاربری: فاصله‌ها، انیمیشن، چیدمان راست‌چین و جزئیاتی که کاربر حس می‌کند.</p></article><article id="sp-E" class="sp-detail"><div class="detail__art"><span class="special__big" aria-hidden="true">E</span></div><h3>E — استقامت · 7/10</h3><div class="bar" style="--v:70%"><i></i></div><p class="detail__desc">پروژه‌های طولانی را تا آخر می‌برد: از اولین commit تا محصول کامل با احراز هویت، پرداخت و لاگ.</p></article><article id="sp-C" class="sp-detail"><div class="detail__art"><span class="special__big" aria-hidden="true">C</span></div><h3>C — کاریزما · 6/10</h3><div class="bar" style="--v:60%"><i></i></div><p class="detail__desc">مستندات و README را به فارسی و انگلیسی می‌نویسد تا دیگران هم بتوانند از کد استفاده کنند.</p></article><article id="sp-I" class="sp-detail"><div class="detail__art"><span class="special__big" aria-hidden="true">I</span></div><h3>I — هوش · 9/10</h3><div class="bar" style="--v:90%"><i></i></div><p class="detail__desc">TypeScript سخت‌گیرانه، لایه‌بندی تمیز (UI → action → service → DB) و اصول SOLID.</p></article><article id="sp-A" class="sp-detail"><div class="detail__art"><span class="special__big" aria-hidden="true">A</span></div><h3>A — چابکی · 8/10</h3><div class="bar" style="--v:80%"><i></i></div><p class="detail__desc">سریع در فرانت‌اند: React 19، Next.js 16، Tailwind و جاوااسکریپت خالص وقتی فریم‌ورک لازم نیست.</p></article><article id="sp-L" class="sp-detail"><div class="detail__art"><span class="special__big" aria-hidden="true">L</span></div><h3>L — شانس · 10/10</h3><div class="bar" style="--v:100%"><i></i></div><p class="detail__desc">پروژه‌های سرگرم‌کننده‌ای می‌سازد که نباید وجود داشته باشند؛ مثل برنامه‌ای که نمی‌تواند فن‌ها را کنترل کند.</p></article></div>
+        </div>
+        </section>
+
+        <!-- ===== STAT / PERKS ===== -->
+        <section class="panel" id="stat-perks" data-panel="stat/perks">
+          <p>من <strong>ایلحان دیه جی</strong> (Ilhan Dieji، در گیت‌هاب: <span class="ltr">ilhandieji</span>) هستم؛ توسعه‌دهنده‌ی فول‌استک TypeScript. وب‌اپلیکیشن‌ها را از صفر تا انتها با <bdi dir="ltr">{{TECH}}</bdi> می‌سازم: پلتفرم‌های فارسی و راست‌چین، پیام‌رسان، ابزارهای داده و کتابخانه‌ی کامپوننت شخصی خودم.</p>
+          <p class="copyright-note">Vault Boy، Fallout و Pip-Boy علامت تجاری و دارای حق نشر Bethesda Softworks LLC (زیرمجموعه‌ی ZeniMax Media) هستند. تمام حقوق این کاراکتر متعلق به Bethesda است. استفاده در این سایت غیرتجاری و به‌عنوان اثر طرفداری است؛ این سایت وابسته به Bethesda نیست و مورد تأیید آن نیست.</p>
+          <div class="perks">
+            <figure class="avatar avatar--small" data-avatar hidden><picture><source srcset="/assets/img/VaultBoyOKPose.webp" type="image/webp"><img class="avatar__pose" data-pose="0" src="/assets/img/VaultBoyOKPose.png" width="315" height="462" alt="" decoding="async" loading="lazy"></picture><span class="avatar__lines" aria-hidden="true"></span></figure>
+            <article class="perk" id="signal"><h3><span class="status-dot" data-online-dot></span>سیگنال <span class="rank" data-online-label>…</span></h3><p data-online-text>در حال بررسی فعالیت گیت‌هاب…</p></article>
+            <article class="perk"><h3>سازنده‌ی فارسی‌محور <span class="rank">۱/۱</span></h3><p>وب‌اپ‌های فارسی و راست‌چین می‌سازد که RTL در آن‌ها پیش‌فرض است، نه وصله (EveryClinic).</p></article><article class="perk"><h3>پیام‌رسان <span class="rank">۱/۱</span></h3><p>پیام‌رسان Relay با کلاینت Next.js و بک‌اند NestJS.</p></article><article class="perk"><h3>آهنگر کامپوننت <span class="rank">۲/۳</span></h3><p>نگه‌دارنده‌ی UXU-Ilhan؛ کتابخانه‌ی کامپوننت copy-paste با نسخه‌ی React و Vanilla برای هر کامپوننت.</p></article><article class="perk"><h3>کاوشگر داده <span class="rank">۱/۱</span></h3><p>F1Lab: فصل‌های فرمول ۱ از ۱۹۵۰ تا امروز به‌همراه زمین‌بازی SQL داخل مرورگر (DuckDB-WASM).</p></article><article class="perk"><h3>آماده‌ی همکاری <span class="rank">★</span></h3><p>برای پروژه‌ی فریلنس و کار تمام‌وقت در دسترس است. از طریق گیت‌هاب پیام بدهید.</p></article>
+            <!-- EDIT: add resume items (experience, education) as more <article class="perk"> blocks -->
+          </div>
+        </section>
+
+        <!-- ===== INV / WEAPONS ===== -->
+        <section class="panel" id="inv-weapons" data-panel="inv/weapons">
+          <p class="panel-label">سلاح‌ها — تکنولوژی‌ها</p>
+          <h2 class="sr-only">استک اصلی. آسیب = میزان استفاده، برد = محل اجرا.</h2>
+          <div class="split">
+          <ul class="list" role="listbox" aria-label="سلاح‌ها"><li><button class="item" role="option" aria-controls="w-0">TypeScript</button></li><li><button class="item" role="option" aria-controls="w-1">Next.js</button></li><li><button class="item" role="option" aria-controls="w-2">React</button></li><li><button class="item" role="option" aria-controls="w-3">NestJS</button></li><li><button class="item" role="option" aria-controls="w-4">PostgreSQL</button></li><li><button class="item" role="option" aria-controls="w-5">Prisma</button></li><li><button class="item" role="option" aria-controls="w-6">Tailwind CSS</button></li><li><button class="item" role="option" aria-controls="w-7">JavaScript</button></li><li><button class="item" role="option" aria-controls="w-8">C#</button></li></ul>
+          <div class="detail"><article id="w-0"><h3>TypeScript</h3><div class="rows"><div class="row"><span>آسیب</span><span>10/10</span></div><div class="row"><span>برد</span><span>همه‌جا</span></div><div class="row"><span>نوع</span><span>زبان</span></div></div><p class="detail__desc">حالت strict، بدون <code>any</code>. همه‌ی پروژه‌ها TypeScript-first هستند.</p></article><article id="w-1"><h3>Next.js</h3><div class="rows"><div class="row"><span>آسیب</span><span>9/10</span></div><div class="row"><span>برد</span><span>وب</span></div><div class="row"><span>نوع</span><span>فریم‌ورک</span></div></div><p class="detail__desc">App Router، server action و cache component. در EveryClinic، F1Lab و UXU-Ilhan.</p></article><article id="w-2"><h3>React</h3><div class="rows"><div class="row"><span>آسیب</span><span>9/10</span></div><div class="row"><span>برد</span><span>وب</span></div><div class="row"><span>نوع</span><span>کتابخانه</span></div></div><p class="detail__desc">کامپوننت‌های React 19، هوک‌های سفارشی و رابط دسترس‌پذیر.</p></article><article id="w-3"><h3>NestJS</h3><div class="rows"><div class="row"><span>آسیب</span><span>8/10</span></div><div class="row"><span>برد</span><span>سرور</span></div><div class="row"><span>نوع</span><span>فریم‌ورک</span></div></div><p class="detail__desc">REST API با guard، DTO و Swagger. بک‌اند پیام‌رسان Relay.</p></article><article id="w-4"><h3>PostgreSQL</h3><div class="rows"><div class="row"><span>آسیب</span><span>8/10</span></div><div class="row"><span>برد</span><span>سرور</span></div><div class="row"><span>نوع</span><span>دیتابیس</span></div></div><p class="detail__desc">داده‌ی رابطه‌ای برای نوبت‌دهی، پرونده‌ی درمان و تاریخچه‌ی F1.</p></article><article id="w-5"><h3>Prisma</h3><div class="rows"><div class="row"><span>آسیب</span><span>8/10</span></div><div class="row"><span>برد</span><span>سرور</span></div><div class="row"><span>نوع</span><span>ORM</span></div></div><p class="detail__desc">دسترسی تایپ‌شده به داده و migration.</p></article><article id="w-6"><h3>Tailwind CSS</h3><div class="rows"><div class="row"><span>آسیب</span><span>8/10</span></div><div class="row"><span>برد</span><span>وب</span></div><div class="row"><span>نوع</span><span>استایل</span></div></div><p class="detail__desc">توکن‌های طراحی Tailwind v4 و چیدمان راست‌چین.</p></article><article id="w-7"><h3>JavaScript</h3><div class="rows"><div class="row"><span>آسیب</span><span>9/10</span></div><div class="row"><span>برد</span><span>همه‌جا</span></div><div class="row"><span>نوع</span><span>زبان</span></div></div><p class="detail__desc">جاوااسکریپت خالص هم؛ این سایت هیچ فریم‌ورکی ندارد.</p></article><article id="w-8"><h3>C#</h3><div class="rows"><div class="row"><span>آسیب</span><span>5/10</span></div><div class="row"><span>برد</span><span>دسکتاپ</span></div><div class="row"><span>نوع</span><span>زبان</span></div></div><p class="detail__desc">Fannot-Control؛ برنامه‌ی ویندوزی که (واقعاً) نمی‌تواند فن‌ها را کنترل کند.</p></article></div>
+        </div>
+        </section>
+
+        <!-- ===== INV / APPAREL ===== -->
+        <section class="panel" id="inv-apparel" data-panel="inv/apparel">
+          <p class="panel-label">تجهیزات — ابزارها</p>
+          <h2 class="sr-only">ابزارهای روزانه.</h2>
+          <div class="split">
+          <ul class="list" role="listbox" aria-label="تجهیزات"><li><button class="item" role="option" aria-controls="ap-0">Linux (Fedora)</button></li><li><button class="item" role="option" aria-controls="ap-1">Git و GitHub</button></li><li><button class="item" role="option" aria-controls="ap-2">pnpm و Turborepo</button></li><li><button class="item" role="option" aria-controls="ap-3">Zod</button></li><li><button class="item" role="option" aria-controls="ap-4">shadcn/ui</button></li><li><button class="item" role="option" aria-controls="ap-5">Vercel</button></li><li><button class="item" role="option" aria-controls="ap-6">Claude Code</button></li></ul>
+          <div class="detail"><article id="ap-0"><h3>Linux (Fedora)</h3><p class="detail__desc">سیستم‌عامل روزانه.</p></article><article id="ap-1"><h3>Git و GitHub</h3><p class="detail__desc">کنترل نسخه، Actions و Pages.</p></article><article id="ap-2"><h3>pnpm و Turborepo</h3><p class="detail__desc">مونوریپو و نصب سریع.</p></article><article id="ap-3"><h3>Zod</h3><p class="detail__desc">اعتبارسنجی زمان اجرا هم‌خوان با تایپ‌ها.</p></article><article id="ap-4"><h3>shadcn/ui</h3><p class="detail__desc">پایه‌ی کامپوننت دسترس‌پذیر.</p></article><article id="ap-5"><h3>Vercel</h3><p class="detail__desc">میزبانی دموها.</p></article><article id="ap-6"><h3>Claude Code</h3><p class="detail__desc">هم‌برنامه‌نویس هوش مصنوعی.</p></article></div>
+        </div>
+        </section>
+
+        <!-- ===== INV / AID (repos) ===== -->
+        <section class="panel" id="inv-aid" data-panel="inv/aid" data-repos>
+          <p class="panel-label">مخزن‌ها — مخزن‌ها</p>
+          <h2 class="sr-only">مخزن‌های عمومی، به‌صورت زنده از گیت‌هاب.</h2>
+          {{REPOS}}
+        </section>
+
+        <!-- ===== DATA / QUESTS ===== -->
+        <section class="panel" id="data-quests" data-panel="data/quests">{{QUESTS}}</section>
+
+        <!-- ===== DATA / WORKSHOPS ===== -->
+        <section class="panel" id="data-workshops" data-panel="data/workshops" data-demos>
+          <h2 class="sr-only">پروژه‌هایی که دموی زنده دارند.</h2>
+          {{DEMOS}}
+        </section>
+
+        <!-- ===== DATA / STATS ===== -->
+        <section class="panel" id="data-stats" data-panel="data/stats">
+          <h2>آمار گیت‌هاب</h2>
+          <div class="rows" style="max-width:640px;margin-bottom:14px">
+            <div class="row"><span>مجموع ستاره‌ها</span><span data-stat="stars">–</span></div>
+            <div class="row"><span>آخرین push</span><span data-stat="lastpush">–</span></div>
+          </div>
+          <h3>زبان‌ها</h3>
+          <div data-langs style="display:grid;gap:6px;max-width:640px;margin-bottom:14px"></div>
+          <h3>فعالیت عمومی (۹۰ روز اخیر)</h3>
+          <div class="heatmap" data-heatmap></div>
+        </section>
+
+        <!-- ===== MAP ===== -->
+        <section class="panel" id="map" data-panel="map">
+          <div class="map">
+            <canvas width="560" height="560" data-globe aria-label="محل زندگی: زمین" role="img"></canvas>
+            <p class="map__label">محل زندگی: زمین<small>سیاره‌ی سوم منظومه‌ی شمسی · کهکشان راه شیری</small></p>
+            <p class="map__joke">مختصات دقیق محرمانه است.<br>ساعت محلی: <span data-localtime>--:--</span></p>
+          </div>
+        </section>
+
+        <!-- ===== RADIO ===== -->
+        <section class="panel" id="radio" data-panel="radio">
+          <h2 class="sr-only">فقط ضبط‌های مالکیت عمومی (Public Domain). روی یک ایستگاه کلیک کنید.</h2>
+          <div class="split">
+            <ul class="list" role="listbox" aria-label="Radio" data-stations></ul>
+            <div class="detail">
+              <canvas class="scope" width="600" height="320" data-scope></canvas>
+              <p class="detail__desc" data-now>رادیو خاموش</p>
+              <p class="muted" style="font-size:var(--fs-small)">فقط ضبط‌های مالکیت عمومی (Public Domain). روی یک ایستگاه کلیک کنید.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div class="infobar" aria-hidden="true">
+        <div>مخزن <span data-stat="repos">–</span></div>
+        <div>سطح <span data-level>–</span><div class="bar"><i data-xp></i></div></div>
+        <div>سیگنال <span data-online-label>…</span></div>
+      </div>
+      <div class="hints">{{EXIT}}
+        <button class="opt" data-cmd="next-tab"><kbd>Q/E</kbd> زبانه</button>
+        <button class="opt" data-cmd="next-sub"><kbd>A/D</kbd> بخش</button>
+        <button data-cmd="terminal">T) ترمینال</button>
+        <button data-cmd="radio">R) رادیو</button>
+        <a href="/pipboy/" hreflang="en" lang="en">English</a>
+      </div>
+    </div>
+
+    <div class="term-overlay" id="term" hidden>
+      <div class="term-overlay__inner">
+        <div data-terminal></div>
+        <button class="term-overlay__close" data-cmd="terminal">[ Esc ] close</button>
+      </div>
+    </div>
+
+    <div class="crt__fx crt__scanlines"></div>
+    <div class="crt__fx crt__band"></div>
+    <canvas class="crt__fx crt__noise" width="160" height="100"></canvas>
+    <div class="crt__fx crt__vignette"></div>
+    <p class="legal">رابط کاربری ساخت طرفدار. Vault Boy © Bethesda Softworks LLC — وابسته به Bethesda نیست و مورد تأیید آن نیست. موسیقی: مالکیت عمومی از Wikimedia Commons. <span data-avatar-credit></span> · <a href="https://github.com/ilhandieji">GitHub</a></p>
+  </div>
+  <script type="module" src="/assets/js/main.js"></script>
+</body>
+</html>

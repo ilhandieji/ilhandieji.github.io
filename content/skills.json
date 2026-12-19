@@ -1,0 +1,26 @@
+[
+  [
+    "Frontend Engineering",
+    "توسعه فرانت‌اند",
+    "React · Next.js · TypeScript",
+    "everyclinic"
+  ],
+  [
+    "Backend Development",
+    "توسعه بک‌اند",
+    "NestJS · Node.js",
+    "encrypted-realtime-chat"
+  ],
+  [
+    "Database & Architecture",
+    "پایگاه داده و معماری",
+    "PostgreSQL · Prisma · DuckDB",
+    "f1lab"
+  ],
+  [
+    "Creative Development",
+    "توسعه خلاقانه",
+    "WebGL · CSS · JavaScript",
+    "uxu-ilhan"
+  ]
+]

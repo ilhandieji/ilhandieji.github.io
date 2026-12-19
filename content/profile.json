@@ -1,0 +1,21 @@
+{
+  "site": "https://ilhandieji.github.io",
+  "login": "ilhandieji",
+  "name": { "en": "Ilhan Dieji", "fa": "ایلحان دیه جی" },
+  "role": {
+    "en": "Full-Stack TypeScript Developer",
+    "fa": "توسعه‌دهنده فول‌استک TypeScript"
+  },
+  "email": "ilhan.dieji@gmail.com",
+  "phone": "+989961114583",
+  "socials": {},
+  "verification": "",
+  "availability": { "en": "", "fa": "" },
+  "model": {
+    "path": "/assets/models/id.obj",
+    "scale": 0.915,
+    "rotation": [0.36, 0.54, 0.18],
+    "color": [0.125, 0.158, 0.23],
+    "light": 1
+  }
+}
