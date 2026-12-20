@@ -1,5 +1,5 @@
 // Cache-busting for GitHub Pages (browsers may keep files ~10 min after a deploy).
-// Adds ?v=<content hash> to every /assets/ link in the HTML pages and writes an import map so
+// Versions the favicon and /assets/ links in HTML and writes an import map so
 // ES modules imported from other modules get versioned too. A file's version only changes when
 // its content changes. Called on the deploy artifact by build.mjs.
 import { createHash } from "node:crypto";
@@ -9,7 +9,7 @@ import { join } from "node:path";
 const JS_DIR = "assets/js";
 const HASH_LENGTH = 8;
 const LINK =
-  /((?:href|src|srcset)=")(\/assets\/[^"?\s]+)(?:\?v=[a-f0-9]+)?(")/g;
+  /((?:href|src|srcset)=")(\/assets\/[^"?\s]+|\/favicon\.png)(?:\?v=[a-f0-9]+)?(")/g;
 const IMPORTMAP = /<!-- IMPORTMAP:START -->[\s\S]*?<!-- IMPORTMAP:END -->/;
 
 const hashes = new Map();

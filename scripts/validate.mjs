@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile, readdir, access } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 import { parse, parseFragment } from "parse5";
@@ -7,6 +8,16 @@ import { clean, listRepos, safeUrl } from "../assets/js/studio/readme.js";
 import { merge } from "../assets/js/studio/catalog.js";
 const read = (path) => readFile("dist/" + path, "utf8");
 const sitemap = await read("sitemap.xml");
+const iconVersion = createHash("sha256")
+  .update(await readFile("dist/favicon.png"))
+  .digest("hex")
+  .slice(0, 8);
+function checkIcon(html) {
+  assert.ok(
+    html.includes(`rel="icon" href="/favicon.png?v=${iconVersion}"`),
+    "Missing or outdated favicon version",
+  );
+}
 const profile = JSON.parse(await readFile("content/profile.json"));
 const resume = JSON.parse(await readFile("content/resume.json"));
 const { repos } = JSON.parse(await read("assets/data/repos.json"));
@@ -24,6 +35,7 @@ function* elements(node) {
 for (const lang of ["en", "fa"]) {
   const root = lang === "en" ? "" : "fa/";
   const pip = await read(root + "pipboy/index.html");
+  checkIcon(pip);
   assert.match(pip, /noindex, follow/);
   assert.doesNotMatch(pip, /\{\{\w+\}\}/);
   for (const tab of ["stat", "special", "inv", "data", "map", "radio"])
@@ -34,6 +46,7 @@ for (const lang of ["en", "fa"]) {
     ...(resume[lang].pdf ? ["resume/"] : []),
   ]) {
     const html = await read(root + suffix + "index.html");
+    checkIcon(html);
     if (profile.verification)
       assert.ok(
         html.split("</head>")[0].includes(
