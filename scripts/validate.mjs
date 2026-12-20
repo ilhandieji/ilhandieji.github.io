@@ -8,16 +8,22 @@ import { clean, listRepos, safeUrl } from "../assets/js/studio/readme.js";
 import { merge } from "../assets/js/studio/catalog.js";
 const read = (path) => readFile("dist/" + path, "utf8");
 const sitemap = await read("sitemap.xml");
-const iconVersion = createHash("sha256")
-  .update(await readFile("dist/favicon.png"))
-  .digest("hex")
-  .slice(0, 8);
-function checkIcon(html) {
-  assert.ok(
-    html.includes(`rel="icon" href="/favicon.png?v=${iconVersion}"`),
-    "Missing or outdated favicon version",
-  );
+const icons = JSON.parse(await read("site.webmanifest")).icons;
+const iconLinks = [];
+for (const [ext, type] of [["png", "image/png"], ["svg", "image/svg+xml"]]) {
+  const src = "/favicon." + ext;
+  assert.ok(icons.some((icon) => icon.src === src && icon.type === type));
+  const version = createHash("sha256")
+    .update(await readFile("dist" + src))
+    .digest("hex")
+    .slice(0, 8);
+  iconLinks.push(`rel="icon" href="${src}?v=${version}"`);
 }
+function checkIcon(html) {
+  const [png, svg] = iconLinks.map((link) => html.indexOf(link));
+  assert.ok(png >= 0 && svg > png, "Expected PNG fallback followed by SVG favicon");
+}
+checkIcon(await read("404.html"));
 const profile = JSON.parse(await readFile("content/profile.json"));
 const resume = JSON.parse(await readFile("content/resume.json"));
 const { repos } = JSON.parse(await read("assets/data/repos.json"));

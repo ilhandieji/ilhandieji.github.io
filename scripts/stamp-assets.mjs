@@ -9,7 +9,7 @@ import { join } from "node:path";
 const JS_DIR = "assets/js";
 const HASH_LENGTH = 8;
 const LINK =
-  /((?:href|src|srcset)=")(\/assets\/[^"?\s]+|\/favicon\.png)(?:\?v=[a-f0-9]+)?(")/g;
+  /((?:href|src|srcset)=")(\/assets\/[^"?\s]+|\/favicon\.(?:png|svg))(?:\?v=[a-f0-9]+)?(")/g;
 const IMPORTMAP = /<!-- IMPORTMAP:START -->[\s\S]*?<!-- IMPORTMAP:END -->/;
 
 const hashes = new Map();

@@ -218,7 +218,7 @@ ${(singleResume ? [lang] : ["en", "fa", "x-default"]).map((l) => `<link rel="alt
 <meta property="og:type" content="${home ? "profile" : "website"}"><meta property="og:url" content="${base + root + suffix}">
 <meta property="og:image" content="${base}/og-image.png"><meta property="og:image:alt" content="Ilhan Dieji — Full-Stack TypeScript Developer">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="512x512"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/space.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="/assets/css/studio.css">
